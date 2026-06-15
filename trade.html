@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Digital Trade Centre — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html" class="nav-link">Varieties</a></li>
+      <li><a href="directory.html" class="nav-link">Directory</a></li>
+      <li><a href="trade.html" class="nav-link active">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link">Intelligence</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="ThemeManager.toggle()" aria-label="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Header -->
+<div style="background:linear-gradient(135deg,var(--charcoal),var(--charcoal-mid),var(--apple-red-dark));padding:calc(var(--navbar-h)+60px) 0 60px;">
+  <div class="container text-center">
+    <span class="badge mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">🌐 Digital Trade Centre</span>
+    <h1 class="display-2" style="color:#fff;">Complete Apple Trade Infrastructure</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;max-width:580px;margin:14px auto 0;">Trade documents, export certificates, customs guidance, logistics booking, and payment escrow — all in one enterprise platform.</p>
+  </div>
+</div>
+
+<!-- Trade Services Grid -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <h2 class="display-3">Trade Services</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="feature-card" onclick="openService('documents')" style="cursor:pointer;">
+        <div class="feature-icon fi-blue">📄</div>
+        <div class="feature-title">Trade Documentation</div>
+        <p class="feature-desc">Generate, manage and digitally sign export certificates, phytosanitary certificates, commercial invoices, packing lists, and letters of credit.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Access Documents →</button></div>
+      </div>
+      <div class="feature-card" onclick="openService('customs')" style="cursor:pointer;">
+        <div class="feature-icon fi-green">🛃</div>
+        <div class="feature-title">Customs & Regulations</div>
+        <p class="feature-desc">Country-by-country import/export regulations, tariff schedules, phytosanitary requirements, and customs procedures for apple trade in 100+ markets.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Customs Guide →</button></div>
+      </div>
+      <div class="feature-card" onclick="openService('shipping')" style="cursor:pointer;">
+        <div class="feature-icon fi-red">🚢</div>
+        <div class="feature-title">Freight & Logistics</div>
+        <p class="feature-desc">Book sea freight, air freight and multimodal transport. Compare rates from 200+ carriers. Cold chain specialists for temperature-sensitive cargo.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Book Freight →</button></div>
+      </div>
+      <div class="feature-card" onclick="openService('inspection')" style="cursor:pointer;">
+        <div class="feature-icon fi-gold">🔬</div>
+        <div class="feature-title">Inspection & Quality</div>
+        <p class="feature-desc">Book third-party quality inspection services in 80+ countries. AI-assisted defect detection, grading certification, and pre-shipment inspection reports.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Book Inspection →</button></div>
+      </div>
+      <div class="feature-card" onclick="openService('payments')" style="cursor:pointer;">
+        <div class="feature-icon fi-green">💳</div>
+        <div class="feature-title">Payments & Escrow</div>
+        <p class="feature-desc">Secure escrow for every transaction. International wire transfers, Stripe, PayPal, Wise, and trade finance solutions. Multi-currency in 50+ currencies.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Payment Options →</button></div>
+      </div>
+      <div class="feature-card" onclick="openService('coldstorage')" style="cursor:pointer;">
+        <div class="feature-icon" style="background:rgba(2,132,199,.08);">❄️</div>
+        <div class="feature-title">Cold Storage Network</div>
+        <p class="feature-desc">Access 3,400+ verified cold storage facilities worldwide. Book space, monitor temperature remotely, and manage controlled atmosphere storage.</p>
+        <div class="mt-16"><button class="btn btn-outline btn-sm">Find Storage →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shipping Calculator -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="grid-2" style="gap:64px;align-items:center;">
+      <div class="reveal-left">
+        <span class="badge badge-red mb-12">🧮 Free Tool</span>
+        <h2 class="display-3">Shipping Cost Calculator</h2>
+        <div class="divider divider-left"></div>
+        <p class="lead">Estimate freight costs for your apple shipment. Compare sea, air and land transport options instantly.</p>
+      </div>
+      <div class="reveal-right">
+        <div class="card">
+          <div class="card-body">
+            <div class="grid-2" style="gap:16px;">
+              <div class="form-group">
+                <label class="form-label">Origin Port/Country</label>
+                <input type="text" class="form-control" id="calcOrigin" placeholder="e.g. Qingdao, China"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Destination Port/Country</label>
+                <input type="text" class="form-control" id="calcDest" placeholder="e.g. Dubai, UAE"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cargo Weight (MT)</label>
+                <input type="number" class="form-control" id="calcWeight" placeholder="e.g. 20"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Shipping Mode</label>
+                <select class="form-control form-select" id="calcMode">
+                  <option>Reefer Container (20ft)</option>
+                  <option>Reefer Container (40ft)</option>
+                  <option>Air Freight</option>
+                  <option>Bulk Vessel</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary w-full mt-8" onclick="calculateShipping()">Calculate Shipping Cost</button>
+            <div id="calcResult" style="display:none;margin-top:16px;" class="alert alert-gold"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customs Guide -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-green mb-12">🛃 Customs Intelligence</span>
+      <h2 class="display-3">Country Import Requirements</h2>
+      <div class="divider divider-green"></div>
+      <p class="lead">Select a destination market to view apple import regulations, tariffs, and certification requirements.</p>
+    </div>
+    <div class="grid-4 reveal" id="customsGrid"></div>
+  </div>
+</section>
+
+<!-- Payment Methods -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">💳 Payment Ecosystem</span>
+      <h2 class="display-3">Secure Global Payments</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="card text-center">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:14px;">🔒</div>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Escrow Protection</h3>
+          <p style="font-size:.85rem;color:var(--text-muted);line-height:1.7;">Funds held securely until delivery confirmed. Buyer and seller protected on every transaction. Release conditions fully customisable.</p>
+        </div>
+      </div>
+      <div class="card text-center">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:14px;">💱</div>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Multi-Currency Support</h3>
+          <p style="font-size:.85rem;color:var(--text-muted);line-height:1.7;">Trade in 50+ currencies. Real-time FX conversion. Stripe, PayPal, Wise, SWIFT, and bank transfers all supported.</p>
+        </div>
+      </div>
+      <div class="card text-center">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:14px;">📋</div>
+          <h3 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Trade Finance</h3>
+          <p style="font-size:.85rem;color:var(--text-muted);line-height:1.7;">Letter of Credit (LC), Documentary Collection, and supply chain finance options. Work with our banking partners for competitive rates.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Home</a>
+        <a href="marketplace.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Marketplace</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const CUSTOMS_MARKETS = [
+  { flag:'🇦🇪', country:'UAE', tariff:'0%', cert:'GlobalGAP preferred', notes:'No phytosanitary issues if from approved origins' },
+  { flag:'🇸🇬', country:'Singapore', tariff:'0%', cert:'Required: SPS certificate', notes:'Strict labelling requirements. Country of origin mandatory' },
+  { flag:'🇯🇵', country:'Japan', tariff:'17%', cert:'MAFF import permit required', notes:'Strict pesticide MRL compliance. Pre-export certification required' },
+  { flag:'🇩🇪', country:'Germany / EU', tariff:'EU: 11.5%', cert:'EU organic or GlobalGAP', notes:'CE mark food safety standards. Strict pesticide regulations' },
+  { flag:'🇺🇸', country:'United States', tariff:'Varies by origin', cert:'USDA permit + phytosanitary', notes:'Complex tariff schedule. Most origins need import permit' },
+  { flag:'🇨🇳', country:'China', tariff:'10–30%', cert:'GACC registration required', notes:'Supplier must be registered in GACC. AQSIQ inspection at port' },
+  { flag:'🇧🇷', country:'Brazil', tariff:'12% + import tax', cert:'MAPA approval required', notes:'Complex licensing. Phytosanitary requirements per origin' },
+  { flag:'🇮🇳', country:'India', tariff:'50%+', cert:'FSSAI compliance required', notes:'High import duty. FSSAI label compliance mandatory' },
+];
+
+function renderCustoms() {
+  const g = document.getElementById('customsGrid');
+  if (!g) return;
+  g.innerHTML = CUSTOMS_MARKETS.map(m => `
+    <div class="card card-sm" style="cursor:pointer;" onclick="window._toast?.show('Full customs guide for ${m.country} available in the Trade Centre. Sign in for complete regulations database.','info',5000)" tabindex="0" aria-label="${m.country} import requirements">
+      <div class="card-body">
+        <div style="font-size:2rem;margin-bottom:10px;">${m.flag}</div>
+        <h3 style="font-size:.95rem;font-weight:800;margin-bottom:6px;">${m.country}</h3>
+        <div style="font-size:.78rem;margin-bottom:4px;"><strong style="color:var(--apple-red);">Tariff:</strong> ${m.tariff}</div>
+        <div style="font-size:.78rem;margin-bottom:6px;"><strong>Certs:</strong> ${m.cert}</div>
+        <p style="font-size:.75rem;color:var(--text-muted);">${m.notes}</p>
+      </div>
+    </div>`).join('');
+}
+
+function openService(id) {
+  window._toast?.show('This service requires an AppleHub Global account. Join free to access all trade services.', 'info');
+}
+
+function calculateShipping() {
+  const origin = document.getElementById('calcOrigin')?.value;
+  const dest   = document.getElementById('calcDest')?.value;
+  const weight = parseFloat(document.getElementById('calcWeight')?.value || '0');
+  const mode   = document.getElementById('calcMode')?.value;
+  if (!origin || !dest || !weight) { window._toast?.show('Please fill in all fields to calculate.', 'warning'); return; }
+  const base  = mode.includes('Air') ? 320 : mode.includes('Bulk') ? 28 : 65;
+  const cost  = (base * Math.max(weight, 1)).toFixed(0);
+  const days  = mode.includes('Air') ? '3–5 days' : mode.includes('Bulk') ? '18–25 days' : '14–20 days';
+  const r = document.getElementById('calcResult');
+  if (r) {
+    r.style.display = 'flex';
+    r.innerHTML = `💰 Estimated: <strong>$${parseInt(cost).toLocaleString()}</strong> for ${weight} MT via ${mode} from ${origin} → ${dest}. Transit: ${days}. <em style="font-size:.8rem;">Sign in for real carrier quotes.</em>`;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderCustoms(); });
+</script>
+</body>
+</html>

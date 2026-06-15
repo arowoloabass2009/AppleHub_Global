@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sign In — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ══ Left Visual ════════════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="auth-visual-orb auth-visual-orb-1"></div>
+    <div class="auth-visual-orb auth-visual-orb-2"></div>
+    <div class="auth-visual-orb auth-visual-orb-3"></div>
+    <div class="auth-floaters" aria-hidden="true">
+      <span class="auth-floater" style="--fs:5rem;top:10%;left:5%;--dur:7s;--del:0s;">🍎</span>
+      <span class="auth-floater" style="--fs:3rem;top:35%;right:8%;--dur:5s;--del:1s;">🍏</span>
+      <span class="auth-floater" style="--fs:4rem;bottom:20%;left:12%;--dur:8s;--del:.5s;">🌍</span>
+      <span class="auth-floater" style="--fs:2.5rem;top:60%;left:55%;--dur:6s;--del:2s;">📊</span>
+      <span class="auth-floater" style="--fs:3.5rem;bottom:10%;right:15%;--dur:7s;--del:1.5s;">🚢</span>
+    </div>
+
+    <a href="index.html" class="auth-visual-brand" aria-label="AppleHub Global Home">
+      <div class="auth-visual-logo" aria-hidden="true">🍎</div>
+      <div>
+        <div class="auth-visual-name">AppleHub <span>Global</span></div>
+        <div class="auth-visual-tagline">World's Apple Marketplace</div>
+      </div>
+    </a>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-eyebrow" aria-hidden="true">
+        <div class="auth-visual-eyebrow-line"></div>
+        <div class="auth-visual-eyebrow-text">Welcome Back</div>
+      </div>
+      <h1 class="auth-visual-title">
+        The World's<br/>Apple Industry<br/>is <em>Waiting</em>
+      </h1>
+      <p class="auth-visual-desc">Your dashboard, inquiries, orders, market intelligence, and global connections are ready for you.</p>
+      <div class="auth-stats-row">
+        <div class="auth-stat-box">
+          <div class="auth-stat-num">10M+</div>
+          <div class="auth-stat-key">Users</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-num">100+</div>
+          <div class="auth-stat-key">Countries</div>
+        </div>
+        <div class="auth-stat-box">
+          <div class="auth-stat-num">$2.4B</div>
+          <div class="auth-stat-key">Traded</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-testimonial">
+      <p class="auth-test-text">AppleHub Global tripled our export revenue in one year. Unmatched market access.</p>
+      <div class="auth-test-author">
+        <div class="auth-test-avatar">L</div>
+        <div>
+          <div class="auth-test-name">Li Wei Zhang</div>
+          <div class="auth-test-role">CEO, Yantai Golden Orchards · China 🇨🇳</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Right Form ═════════════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <span class="badge badge-red mb-12">🔐 Secure Sign In</span>
+        <h2>Sign In to Your Account</h2>
+        <p>Access your global apple trade dashboard, marketplace, and AI tools.</p>
+      </div>
+
+      <div class="alert alert-danger" id="loginError" style="display:none;" role="alert">
+        <span aria-hidden="true">⚠</span><span id="loginErrorMsg">Invalid email or password. Please try again.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address <span class="req" aria-label="required">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">✉</span>
+            <input type="email" id="loginEmail" name="email" class="form-control"
+              placeholder="your@company.com"
+              data-validate="required|email" data-label="Email"
+              autocomplete="email" required/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>Password <span class="req" aria-label="required">*</span></span>
+            <a href="#" style="font-size:.8rem;color:var(--apple-red);font-weight:700;" onclick="showForgotPw(event)">Forgot password?</a>
+          </label>
+          <div class="input-wrap" style="position:relative;">
+            <span class="input-icon" aria-hidden="true">🔒</span>
+            <input type="password" id="loginPassword" name="password" class="form-control"
+              placeholder="Enter your password"
+              data-validate="required" data-label="Password"
+              autocomplete="current-password" required/>
+            <button type="button" data-toggle-pw="loginPassword"
+              style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;"
+              aria-label="Show/hide password">👁</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:24px;">
+          <label class="check-label">
+            <input type="checkbox" id="rememberMe"/>
+            <span>Keep me signed in for 30 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg" id="loginBtn">
+          Sign In to AppleHub Global →
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or sign in as demo user</span></div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;" role="group" aria-label="Demo accounts">
+        <button class="social-btn" onclick="setDemo('grower')" style="flex-direction:column;padding:12px 8px;gap:5px;">
+          <span style="font-size:1.3rem;" aria-hidden="true">🌱</span>
+          <span style="font-size:.75rem;font-weight:700;">Grower</span>
+        </button>
+        <button class="social-btn" onclick="setDemo('exporter')" style="flex-direction:column;padding:12px 8px;gap:5px;">
+          <span style="font-size:1.3rem;" aria-hidden="true">🚢</span>
+          <span style="font-size:.75rem;font-weight:700;">Exporter</span>
+        </button>
+        <button class="social-btn" onclick="setDemo('buyer')" style="flex-direction:column;padding:12px 8px;gap:5px;">
+          <span style="font-size:1.3rem;" aria-hidden="true">🏪</span>
+          <span style="font-size:.75rem;font-weight:700;">Buyer</span>
+        </button>
+      </div>
+
+      <div class="auth-footer">
+        New to AppleHub Global? <a href="signup.html">Create a free account →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPwModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Reset Password">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px;font-size:1.2rem;">Reset Your Password</h3>
+    <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:24px;">Enter your email and we'll send a secure reset link.</p>
+    <div class="form-group">
+      <label class="form-label" for="resetEmail">Email Address</label>
+      <input type="email" id="resetEmail" class="form-control" placeholder="your@company.com"/>
+    </div>
+    <div style="display:flex;gap:12px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeForgotPw()">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="sendReset()">Send Reset Link</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const DEMO_CREDS = {
+  grower:   { email: 'grower@demo.applehubglobal.com',   pw: 'Demo@2026', label: 'Grower Demo' },
+  exporter: { email: 'exporter@demo.applehubglobal.com', pw: 'Demo@2026', label: 'Exporter Demo' },
+  buyer:    { email: 'buyer@demo.applehubglobal.com',     pw: 'Demo@2026', label: 'Buyer Demo' },
+};
+
+function setDemo(role) {
+  const c = DEMO_CREDS[role];
+  if (!c) return;
+  document.querySelector('[name="email"]').value    = c.email;
+  document.querySelector('[name="password"]').value = c.pw;
+  window._toast?.show(`${c.label} credentials filled. Press Sign In to continue.`, 'info');
+}
+
+function showForgotPw(e) {
+  e.preventDefault();
+  document.getElementById('forgotPwModal').classList.add('open');
+}
+function closeForgotPw() {
+  document.getElementById('forgotPwModal').classList.remove('open');
+}
+async function sendReset() {
+  const email = document.getElementById('resetEmail').value.trim();
+  if (!email) { window._toast?.show('Please enter your email.', 'warning'); return; }
+  try {
+    await SupabaseAuth.resetPassword(email);
+    window._toast?.show('Password reset link sent to ' + email, 'success');
+    closeForgotPw();
+  } catch (err) {
+    window._toast?.show('Could not send reset email: ' + (err.message || 'Unknown error'), 'error');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try { if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html'; } catch {}
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errorDiv = document.getElementById('loginError');
+    const errorMsg = document.getElementById('loginErrorMsg');
+    errorDiv.style.display = 'none';
+    const form = e.target;
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+    const btn = document.getElementById('loginBtn');
+    btn.textContent = 'Signing In…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+    try {
+      const fd = new FormData(form);
+      await SupabaseAuth.signIn(fd.get('email'), fd.get('password'));
+      window._toast?.show('Welcome back! Loading your dashboard…', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 1200);
+    } catch (err) {
+      errorMsg.textContent = err.message || 'Invalid email or password.';
+      errorDiv.style.display = 'flex';
+      btn.textContent = 'Sign In to AppleHub Global →';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

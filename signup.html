@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Create Account — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<div class="auth-root">
+
+  <!-- ══ Left Visual ════════════════════════════════════════ -->
+  <div class="auth-visual">
+    <div class="auth-visual-orb auth-visual-orb-1"></div>
+    <div class="auth-visual-orb auth-visual-orb-2"></div>
+    <div class="auth-floaters" aria-hidden="true">
+      <span class="auth-floater" style="--fs:5rem;top:8%;left:4%;--dur:7s;--del:0s;">🍎</span>
+      <span class="auth-floater" style="--fs:3rem;top:30%;right:6%;--dur:5s;--del:1s;">🌍</span>
+      <span class="auth-floater" style="--fs:4rem;bottom:25%;left:10%;--dur:8s;--del:.5s;">🚢</span>
+      <span class="auth-floater" style="--fs:2.5rem;bottom:12%;right:18%;--dur:6s;--del:2s;">📈</span>
+    </div>
+
+    <a href="index.html" class="auth-visual-brand">
+      <div class="auth-visual-logo">🍎</div>
+      <div>
+        <div class="auth-visual-name">AppleHub <span>Global</span></div>
+        <div class="auth-visual-tagline">World's Apple Marketplace</div>
+      </div>
+    </a>
+
+    <div class="auth-visual-content">
+      <div class="auth-visual-eyebrow">
+        <div class="auth-visual-eyebrow-line"></div>
+        <div class="auth-visual-eyebrow-text">Join Free Today</div>
+      </div>
+      <h1 class="auth-visual-title">
+        Trade Apples<br/><em>Globally</em><br/>Starting Now
+      </h1>
+      <p class="auth-visual-desc">Join 10 million+ growers, exporters, importers, and buyers on the world's premier apple trade platform.</p>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px;">
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">🆓</span>
+          <div>
+            <div style="font-size:.88rem;font-weight:700;color:#fff;">Free to join, free to browse</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);">No credit card required. Upgrade anytime.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">🤖</span>
+          <div>
+            <div style="font-size:.88rem;font-weight:700;color:#fff;">AI-powered trade matching</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);">Get matched to the best suppliers and buyers.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">🔒</span>
+          <div>
+            <div style="font-size:.88rem;font-weight:700;color:#fff;">Escrow-protected payments</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.55);">Every transaction is fully secured and insured.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-testimonial">
+      <p class="auth-test-text">Best platform for sourcing organic apples globally. Found 3 new suppliers in one day.</p>
+      <div class="auth-test-author">
+        <div class="auth-test-avatar">S</div>
+        <div>
+          <div class="auth-test-name">Sarah Mitchell</div>
+          <div class="auth-test-role">Procurement Director, FreshCo Europe 🇬🇧</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Right Form ═════════════════════════════════════════ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+
+      <!-- Steps indicator -->
+      <div class="auth-steps-wrapper" role="navigation" aria-label="Registration steps">
+        <div class="auth-steps-row">
+          <div class="auth-step-marker active" id="step-dot-1">
+            <div class="auth-step-dot active" id="dot1" aria-current="step">1</div>
+            <div class="auth-step-text">Role</div>
+          </div>
+          <div class="auth-step-connector" id="conn1"></div>
+          <div class="auth-step-marker" id="step-dot-2">
+            <div class="auth-step-dot" id="dot2">2</div>
+            <div class="auth-step-text">Details</div>
+          </div>
+          <div class="auth-step-connector" id="conn2"></div>
+          <div class="auth-step-marker" id="step-dot-3">
+            <div class="auth-step-dot" id="dot3">3</div>
+            <div class="auth-step-text">Security</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 1: Role ───────────────────────────────── -->
+      <div id="stepPanel1">
+        <div class="auth-form-header">
+          <h2>What's Your Role?</h2>
+          <p>Choose the role that best describes you. You can add more later.</p>
+        </div>
+        <div class="role-selector" role="radiogroup" aria-label="Select your role">
+          <label class="role-option selected" onclick="selectRole('grower',this)">
+            <input type="radio" name="role" value="grower" checked/>
+            <span class="role-icon" aria-hidden="true">🌱</span>
+            <span class="role-name">Grower / Farmer</span>
+          </label>
+          <label class="role-option" onclick="selectRole('exporter',this)">
+            <input type="radio" name="role" value="exporter"/>
+            <span class="role-icon" aria-hidden="true">🚢</span>
+            <span class="role-name">Exporter</span>
+          </label>
+          <label class="role-option" onclick="selectRole('importer',this)">
+            <input type="radio" name="role" value="importer"/>
+            <span class="role-icon" aria-hidden="true">📦</span>
+            <span class="role-name">Importer</span>
+          </label>
+          <label class="role-option" onclick="selectRole('retailer',this)">
+            <input type="radio" name="role" value="retailer"/>
+            <span class="role-icon" aria-hidden="true">🏪</span>
+            <span class="role-name">Retailer / Buyer</span>
+          </label>
+          <label class="role-option" onclick="selectRole('distributor',this)">
+            <input type="radio" name="role" value="distributor"/>
+            <span class="role-icon" aria-hidden="true">🏭</span>
+            <span class="role-name">Distributor</span>
+          </label>
+          <label class="role-option" onclick="selectRole('manufacturer',this)">
+            <input type="radio" name="role" value="manufacturer"/>
+            <span class="role-icon" aria-hidden="true">🧃</span>
+            <span class="role-name">Manufacturer</span>
+          </label>
+          <label class="role-option" onclick="selectRole('logistics',this)">
+            <input type="radio" name="role" value="logistics"/>
+            <span class="role-icon" aria-hidden="true">🚛</span>
+            <span class="role-name">Logistics / Storage</span>
+          </label>
+          <label class="role-option" onclick="selectRole('buyer',this)">
+            <input type="radio" name="role" value="buyer"/>
+            <span class="role-icon" aria-hidden="true">🛒</span>
+            <span class="role-name">Consumer / Other</span>
+          </label>
+        </div>
+        <button class="btn btn-primary w-full btn-lg" onclick="goToStep(2)">Continue →</button>
+        <div class="auth-footer">Already have an account? <a href="login.html">Sign in →</a></div>
+      </div>
+
+      <!-- ── Step 2: Details ────────────────────────────── -->
+      <div id="stepPanel2" style="display:none;">
+        <div class="auth-form-header">
+          <h2>Your Details</h2>
+          <p>Tell us about yourself so we can personalise your experience.</p>
+        </div>
+        <form id="detailsForm" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" class="form-control" placeholder="First name" data-validate="required" data-label="First name" autocomplete="given-name" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name <span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Last name" data-validate="required" data-label="Last name" autocomplete="family-name" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Work Email <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input type="email" id="email" name="email" class="form-control" placeholder="your@company.com" data-validate="required|email" data-label="Email" autocomplete="email" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="company">Company / Farm Name</label>
+            <input type="text" id="company" name="company" class="form-control" placeholder="Your company or farm name" autocomplete="organization"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="country">Country <span class="req">*</span></label>
+            <select id="country" name="country" class="form-control form-select" data-validate="required" data-label="Country" required>
+              <option value="">Select your country…</option>
+              <option>Afghanistan</option><option>Albania</option><option>Algeria</option>
+              <option>Argentina</option><option>Armenia</option><option>Australia</option>
+              <option>Austria</option><option>Azerbaijan</option><option>Belgium</option>
+              <option>Brazil</option><option>Canada</option><option>Chile</option>
+              <option>China</option><option>Czech Republic</option><option>Denmark</option>
+              <option>Egypt</option><option>France</option><option>Germany</option>
+              <option>Greece</option><option>Hungary</option><option>India</option>
+              <option>Indonesia</option><option>Iran</option><option>Israel</option>
+              <option>Italy</option><option>Japan</option><option>Jordan</option>
+              <option>Kazakhstan</option><option>Kenya</option><option>Mexico</option>
+              <option>Morocco</option><option>Netherlands</option><option>New Zealand</option>
+              <option>Nigeria</option><option>Norway</option><option>Pakistan</option>
+              <option>Peru</option><option>Poland</option><option>Portugal</option>
+              <option>Romania</option><option>Russia</option><option>Saudi Arabia</option>
+              <option>South Africa</option><option>South Korea</option><option>Spain</option>
+              <option>Sweden</option><option>Switzerland</option><option>Turkey</option>
+              <option>Ukraine</option><option>United Arab Emirates</option>
+              <option>United Kingdom</option><option>United States</option>
+              <option>Uzbekistan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number (optional)</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">📞</span>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+1 234 567 8900" autocomplete="tel"/>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button type="button" class="btn btn-ghost" style="flex:1;" onclick="goToStep(1)">← Back</button>
+            <button type="button" class="btn btn-primary" style="flex:2;" onclick="goToStep(3)">Continue →</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ── Step 3: Security ───────────────────────────── -->
+      <div id="stepPanel3" style="display:none;">
+        <div class="auth-form-header">
+          <h2>Secure Your Account</h2>
+          <p>Create a strong password to protect your global trade account.</p>
+        </div>
+        <form id="securityForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="req">*</span></label>
+            <div class="input-wrap" style="position:relative;">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input type="password" id="password" name="password" class="form-control"
+                placeholder="Create a strong password"
+                data-validate="required|password" data-label="Password"
+                autocomplete="new-password" required/>
+              <button type="button" data-toggle-pw="password"
+                style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;"
+                aria-label="Show/hide password">👁</button>
+            </div>
+            <div class="pw-strength" aria-label="Password strength indicator">
+              <div class="pw-seg"></div><div class="pw-seg"></div>
+              <div class="pw-seg"></div><div class="pw-seg"></div><div class="pw-seg"></div>
+            </div>
+            <div class="pw-label" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirm Password <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+                placeholder="Repeat your password"
+                data-validate="required" data-label="Confirm Password"
+                autocomplete="new-password" required/>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:24px;">
+            <label class="check-label">
+              <input type="checkbox" id="agreeTerms" required/>
+              <span>I agree to AppleHub Global's <a href="#" style="color:var(--apple-red);">Terms of Service</a> and <a href="#" style="color:var(--apple-red);">Privacy Policy</a>. I consent to the processing of my business data for trade facilitation.</span>
+            </label>
+          </div>
+          <div id="signupError" class="alert alert-danger" style="display:none;" role="alert">
+            <span aria-hidden="true">⚠</span><span id="signupErrorMsg">Registration failed.</span>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button type="button" class="btn btn-ghost" style="flex:1;" onclick="goToStep(2)">← Back</button>
+            <button type="submit" class="btn btn-primary" style="flex:2;" id="signupBtn">Create Account 🍎</button>
+          </div>
+        </form>
+        <div class="auth-footer">Already have an account? <a href="login.html">Sign in →</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let selectedRole = 'grower';
+let currentStep = 1;
+
+function selectRole(role, el) {
+  selectedRole = role;
+  document.querySelectorAll('.role-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function goToStep(step) {
+  if (step === 3) {
+    const form = document.getElementById('detailsForm');
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+  }
+  [1,2,3].forEach(s => {
+    document.getElementById(`stepPanel${s}`).style.display = s === step ? 'block' : 'none';
+    const dot = document.getElementById(`dot${s}`);
+    dot.classList.remove('active','done');
+    if (s < step) { dot.classList.add('done'); dot.textContent = '✓'; }
+    else if (s === step) { dot.classList.add('active'); dot.textContent = String(s); }
+    else { dot.textContent = String(s); }
+    const conn = document.getElementById(`conn${s}`);
+    if (conn) conn.classList.toggle('done', s < step);
+    const marker = document.getElementById(`step-dot-${s}`);
+    if (marker) {
+      marker.classList.remove('active','done');
+      marker.classList.add(s < step ? 'done' : s === step ? 'active' : '');
+    }
+  });
+  currentStep = step;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try { if (await SupabaseAuth.isLoggedIn()) window.location.href = 'dashboard.html'; } catch {}
+
+  document.getElementById('securityForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errDiv = document.getElementById('signupError');
+    const errMsg = document.getElementById('signupErrorMsg');
+    errDiv.style.display = 'none';
+
+    const pw  = document.getElementById('password').value;
+    const cpw = document.getElementById('confirmPassword').value;
+    if (pw !== cpw) { window._toast?.show('Passwords do not match.', 'error'); return; }
+    if (!document.getElementById('agreeTerms').checked) {
+      window._toast?.show('Please agree to the Terms of Service to continue.', 'warning'); return;
+    }
+
+    const detForm = document.getElementById('detailsForm');
+    const btn = document.getElementById('signupBtn');
+    btn.textContent = 'Creating Account…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+
+    try {
+      await SupabaseAuth.signUp({
+        firstName:   detForm.querySelector('[name="firstName"]').value.trim(),
+        lastName:    detForm.querySelector('[name="lastName"]').value.trim(),
+        email:       detForm.querySelector('[name="email"]').value.trim(),
+        password:    pw,
+        phone:       detForm.querySelector('[name="phone"]').value.trim() || null,
+        role:        selectedRole,
+        country:     detForm.querySelector('[name="country"]').value,
+        company:     detForm.querySelector('[name="company"]').value.trim() || null,
+      });
+      window._toast?.show('Account created! Welcome to AppleHub Global 🍎', 'success', 3000);
+      setTimeout(() => window.location.href = 'dashboard.html', 1500);
+    } catch (err) {
+      errMsg.textContent = err.message || 'Registration failed. Please try again.';
+      errDiv.style.display = 'flex';
+      btn.textContent = 'Create Account 🍎';
+      btn.classList.remove('btn-loading');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "server": {
+    "baseDir": ".",
+    "index": "index.html"
+  },
+  "port": 3600,
+  "open": true,
+  "notify": false,
+  "files": [
+    "*.html",
+    "css/**/*.css",
+    "js/**/*.js"
+  ],
+  "ghostMode": {
+    "clicks": false,
+    "forms": false,
+    "scroll": false
+  },
+  "ui": {
+    "port": 3601
+  },
+  "logLevel": "info",
+  "logPrefix": "AppleHub Global"
+}

@@ -1,0 +1,138 @@
+/* ================================================================
+   APPLEHUB GLOBAL — Splash / Loading Screen CSS  v1.0
+   ================================================================ */
+
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(145deg, var(--charcoal) 0%, var(--charcoal-mid) 40%, var(--apple-red-dark) 100%);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+.splash-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.splash-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(196,30,58,.4) 0%, transparent 70%); top: -100px; right: -80px; }
+.splash-orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,175,55,.25) 0%, transparent 70%); bottom: -80px; left: -60px; }
+.splash-orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(45,139,78,.2) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.splash-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--apple-red), var(--apple-red-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: 0 20px 60px rgba(196,30,58,.5), 0 0 0 1px rgba(255,255,255,.1);
+  animation: splash-logo-in .7s ease both;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 24px;
+}
+
+.splash-name {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -.03em;
+  animation: splash-logo-in .7s .15s ease both;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 6px;
+}
+.splash-name span { color: var(--gold); }
+
+.splash-tagline {
+  font-size: .875rem;
+  color: rgba(255,255,255,.5);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  animation: splash-logo-in .7s .25s ease both;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 48px;
+  font-weight: 600;
+}
+
+.splash-loader {
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  animation: splash-logo-in .6s .4s ease both;
+}
+.splash-loader-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--apple-red), var(--gold), var(--green));
+  animation: splash-load 1.8s ease forwards;
+}
+
+.splash-countries {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 28px; position: relative; z-index: 2;
+  animation: splash-logo-in .6s .55s ease both;
+}
+.splash-flag {
+  font-size: 1.4rem;
+  opacity: .7;
+  animation: float-gentle 3s ease-in-out infinite;
+}
+.splash-flag:nth-child(2) { animation-delay: .3s; }
+.splash-flag:nth-child(3) { animation-delay: .6s; }
+.splash-flag:nth-child(4) { animation-delay: .9s; }
+.splash-flag:nth-child(5) { animation-delay: 1.2s; }
+.splash-flag:nth-child(6) { animation-delay: 1.5s; }
+
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes splash-load {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+.splash-exit {
+  animation: splash-fade-out .5s ease forwards !important;
+}
+@keyframes splash-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; pointer-events: none; }
+}
+
+/* ── Hero Extras ────────────────────────────────────────────── */
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  border-radius: var(--radius-full); padding: 8px 18px; margin-bottom: 20px;
+  font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.9);
+  letter-spacing: .04em; backdrop-filter: blur(10px);
+}
+.hero-badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green-light);
+  box-shadow: 0 0 6px var(--green);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* HFC positions */
+.hfc-1 { top: 5%;  left: 5%;  animation-duration: 5s;  animation-delay: .2s; }
+.hfc-2 { top: 18%; right: 5%; animation-duration: 6s;  animation-delay: 1s; }
+.hfc-3 { bottom: 22%; left: 8%;  animation-duration: 7s;  animation-delay: .5s; }
+.hfc-4 { bottom: 8%;  right: 8%; animation-duration: 5.5s; animation-delay: 1.5s; }

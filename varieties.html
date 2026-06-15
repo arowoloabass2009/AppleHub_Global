@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Apple Variety Database — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html" class="nav-link active">Varieties</a></li>
+      <li><a href="directory.html" class="nav-link">Directory</a></li>
+      <li><a href="trade.html" class="nav-link">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link">Intelligence</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="ThemeManager.toggle()" aria-label="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header" style="background:linear-gradient(135deg,var(--charcoal),var(--green-dark));padding-top:calc(var(--navbar-h)+60px);padding-bottom:60px;">
+  <div class="container text-center">
+    <span class="badge mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">🍎 Variety Database</span>
+    <h1 class="display-2" style="color:#fff;">World's Largest Apple Variety Catalogue</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;max-width:580px;margin:14px auto 0;">150+ varieties with nutritional profiles, taste data, harvest seasons, export suitability, and live market demand.</p>
+  </div>
+</div>
+
+<!-- Search & Filter Bar -->
+<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:18px 0;position:sticky;top:var(--navbar-h);z-index:50;">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;position:relative;">
+        <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);" aria-hidden="true">🔍</span>
+        <input type="text" id="varietySearch" class="form-control" style="padding-left:44px;" placeholder="Search varieties…" oninput="filterVarieties()" aria-label="Search apple varieties"/>
+      </div>
+      <div class="tab-bar" style="margin:0;" role="tablist">
+        <div class="tab-pill active" onclick="setVFilter('all',this)" role="tab">All</div>
+        <div class="tab-pill" onclick="setVFilter('sweet',this)" role="tab">Sweet</div>
+        <div class="tab-pill" onclick="setVFilter('tart',this)" role="tab">Tart</div>
+        <div class="tab-pill" onclick="setVFilter('organic',this)" role="tab">Organic</div>
+        <div class="tab-pill" onclick="setVFilter('premium',this)" role="tab">Premium</div>
+        <div class="tab-pill" onclick="setVFilter('export',this)" role="tab">Export Ready</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Varieties Grid -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div id="varietiesCount" style="margin-bottom:24px;font-size:.9rem;color:var(--text-muted);font-weight:600;"></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;" id="allVarietiesGrid" role="list"></div>
+  </div>
+</section>
+
+<!-- 3D Apple Viewer Section -->
+<section class="section" style="background:linear-gradient(135deg,var(--charcoal),var(--charcoal-mid));">
+  <div class="container">
+    <div class="grid-2" style="gap:64px;align-items:center;">
+      <div class="reveal-left">
+        <span class="badge mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">🔄 3D Experience</span>
+        <h2 class="display-3 text-white">Interactive 3D Apple Viewer</h2>
+        <div class="divider"></div>
+        <p style="color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:28px;">Explore every apple variety in stunning 3D. Rotate, zoom, and inspect skin colour, shape, and size. Available for premium members — sign up to unlock full 3D models and AR product visualisation.</p>
+        <a href="signup.html" class="btn btn-primary btn-lg">Unlock 3D Viewer →</a>
+      </div>
+      <div class="reveal-right text-center">
+        <div style="width:280px;height:280px;margin:0 auto;perspective:800px;">
+          <div id="apple3DModel" style="width:100%;height:100%;transform-style:preserve-3d;cursor:grab;display:flex;align-items:center;justify-content:center;font-size:12rem;animation:float-gentle 4s ease-in-out infinite;user-select:none;" role="img" aria-label="3D Apple model">🍎</div>
+        </div>
+        <p style="color:rgba(255,255,255,.5);font-size:.85rem;margin-top:16px;">Drag to rotate · Scroll to zoom</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Home</a>
+        <a href="marketplace.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Marketplace</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const ALL_VARIETIES = [
+  { name:'Fuji',          emoji:'🍎', origin:'Japan',       tags:['Sweet','Firm','Crispy'],     profile:{sweetness:9,tartness:3,crunch:9,juice:7}, season:'Sep–Nov', shelf:'6 months', export:true, organic:false, premium:false, sweet:true,  tart:false, color:'#C41E3A', desc:'One of the world\'s most popular apples. Exceptionally sweet, firm, and long-lasting. Ideal for fresh consumption and export.' },
+  { name:'Gala',          emoji:'🍎', origin:'New Zealand', tags:['Sweet','Mild','Versatile'],  profile:{sweetness:8,tartness:3,crunch:7,juice:8}, season:'Aug–Oct', shelf:'4 months', export:true, organic:false, premium:false, sweet:true,  tart:false, color:'#E84060', desc:'Mild, sweet, and versatile. One of the top-selling apple varieties globally. Excellent for eating fresh and cooking.' },
+  { name:'Granny Smith',  emoji:'🍏', origin:'Australia',   tags:['Tart','Green','Cooking'],    profile:{sweetness:4,tartness:9,crunch:9,juice:6}, season:'Mar–May', shelf:'5 months', export:true, organic:true,  premium:false, sweet:false, tart:true,  color:'#2D8B4E', desc:'The iconic green apple. Bright tartness and firm crunch make it ideal for baking, cider production, and fresh market.' },
+  { name:'Honeycrisp',    emoji:'🍎', origin:'USA',         tags:['Premium','Sweet-Tart','Crispy'],profile:{sweetness:8,tartness:6,crunch:10,juice:9},season:'Sep–Oct',shelf:'3 months',export:true,organic:false,premium:true, sweet:true, tart:true, color:'#D4AF37', desc:'Revolutionary texture — the cells burst with juice when bitten. Premium pricing justified by exceptional eating experience.' },
+  { name:'Pink Lady®',    emoji:'🍎', origin:'Australia',   tags:['Premium','Sweet-Tart','Club'], profile:{sweetness:7,tartness:7,crunch:9,juice:8}, season:'Apr–Jun', shelf:'7 months', export:true, organic:false, premium:true, sweet:true, tart:true, color:'#FF69B4', desc:'A premium club variety with distinctive pink-red blush. Long shelf life and dual sweet-tart balance. Strictly licensed growing.' },
+  { name:'Red Delicious', emoji:'🍎', origin:'USA',         tags:['Mild','Soft','Classic'],     profile:{sweetness:7,tartness:2,crunch:5,juice:5}, season:'Sep–Oct', shelf:'6 months', export:true, organic:false, premium:false, sweet:true, tart:false, color:'#8B0000', desc:'The classic American apple. Distinctive elongated shape and deep red colour. Widely traded globally.' },
+  { name:'Golden Delicious',emoji:'🍎',origin:'USA',        tags:['Sweet','Cooking','Classic'], profile:{sweetness:8,tartness:3,crunch:6,juice:7}, season:'Sep–Nov', shelf:'4 months', export:true, organic:false, premium:false, sweet:true, tart:false, color:'#FFD700', desc:'Golden yellow with sweet, mild flavour. Excellent multipurpose variety for eating, cooking, and juice.' },
+  { name:'Jazz',          emoji:'🍎', origin:'New Zealand', tags:['Premium','Club','Crunchy'],  profile:{sweetness:8,tartness:6,crunch:9,juice:8}, season:'Mar–Jun', shelf:'5 months', export:true, organic:false, premium:true, sweet:true, tart:true, color:'#C41E3A', desc:'A Gala × Braeburn cross developed in New Zealand. Dense, crunchy, and aromatic. Strictly licensed club variety.' },
+  { name:'Ambrosia',      emoji:'🍎', origin:'Canada',      tags:['Sweet','Mild','Aromatic'],   profile:{sweetness:9,tartness:2,crunch:8,juice:8}, season:'Sep–Nov', shelf:'4 months', export:true, organic:false, premium:true, sweet:true, tart:false, color:'#E84060', desc:'Discovered as a chance seedling in BC Canada. Exceptionally sweet with a mild, honey-like aroma and low acidity.' },
+  { name:'Envy™',        emoji:'🍎', origin:'New Zealand',  tags:['Premium','Club','Sweet'],    profile:{sweetness:9,tartness:4,crunch:9,juice:8}, season:'Mar–Jul', shelf:'6 months', export:true, organic:false, premium:true, sweet:true, tart:false, color:'#C41E3A', desc:'Royal Gala × Braeburn. Premium club variety with exceptional size, consistent colour, and very long shelf life.' },
+  { name:'Empire',        emoji:'🍎', origin:'USA',         tags:['Sweet','All-Purpose','Classic'],profile:{sweetness:7,tartness:5,crunch:7,juice:7},season:'Sep–Oct',shelf:'4 months',export:false,organic:false,premium:false,sweet:true,tart:true, color:'#8B0000', desc:'McIntosh × Red Delicious. Deep red with tender flesh. Popular in northeastern North America markets.' },
+  { name:'McIntosh',      emoji:'🍎', origin:'Canada',      tags:['Tart','Soft','Heritage'],    profile:{sweetness:6,tartness:7,crunch:5,juice:8}, season:'Sep–Oct', shelf:'2 months', export:false, organic:false, premium:false, sweet:false, tart:true, color:'#C41E3A', desc:'Historic Canadian variety dating to 1811. Tender, juicy, and aromatic. The original "Mac" — cherished heritage apple.' },
+  { name:'Braeburn',      emoji:'🍎', origin:'New Zealand', tags:['Tart','Firm','Cooking'],     profile:{sweetness:6,tartness:8,crunch:8,juice:7}, season:'Mar–May', shelf:'5 months', export:true, organic:false, premium:false, sweet:false, tart:true, color:'#A01830', desc:'Sweet-tart balance with spicy undertones. Firm flesh retains shape when cooked. Excellent for pies and crumbles.' },
+  { name:'Cosmic Crisp®', emoji:'🍎', origin:'USA',         tags:['Premium','New','Super Crispy'],profile:{sweetness:8,tartness:6,crunch:10,juice:9},season:'Oct–Nov',shelf:'12 months',export:true,organic:false,premium:true,sweet:true,tart:true,color:'#8B0000', desc:'Washington State University\'s blockbuster variety. Exceptionally crispy, balanced flavour, and revolutionary 12-month storage life.' },
+  { name:'Opal®',        emoji:'🍎', origin:'Czech Republic',tags:['Non-Browning','Sweet','Novel'],profile:{sweetness:8,tartness:4,crunch:8,juice:7},season:'Sep–Nov',shelf:'5 months',export:true,organic:true,premium:true,sweet:true,tart:false,color:'#FFD700',desc:'Unique non-browning apple. Natural mutation prevents flesh discoloration. Yellow skin with sweet, fruity flavour. Growing in popularity.' },
+];
+
+let activeFilter = 'all';
+let searchTerm   = '';
+
+function renderAllVarieties() {
+  const grid = document.getElementById('allVarietiesGrid');
+  const count = document.getElementById('varietiesCount');
+  if (!grid) return;
+
+  const filtered = ALL_VARIETIES.filter(v => {
+    const matchSearch = !searchTerm || v.name.toLowerCase().includes(searchTerm) || v.origin.toLowerCase().includes(searchTerm) || v.tags.some(t => t.toLowerCase().includes(searchTerm));
+    const matchFilter = activeFilter === 'all' || v[activeFilter] === true;
+    return matchSearch && matchFilter;
+  });
+
+  if (count) count.textContent = `Showing ${filtered.length} of ${ALL_VARIETIES.length} varieties`;
+
+  grid.innerHTML = filtered.map(v => `
+    <div class="card" role="listitem" style="cursor:pointer;border-left:4px solid ${v.color};" onclick="openVarietyModal('${v.name}')" tabindex="0" aria-label="${v.name} apple variety">
+      <div style="padding:24px;">
+        <div style="display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;">
+          <div style="font-size:3.5rem;flex-shrink:0;" aria-hidden="true">${v.emoji}</div>
+          <div style="flex:1;">
+            <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:4px;font-family:var(--font-display);">${v.name}</h3>
+            <div style="font-size:.8rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+              <span>📍 ${v.origin}</span>
+              <span>·</span>
+              <span>🗓 ${v.season}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${v.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+              ${v.export ? '<span class="tag tag-green">🚢 Export Ready</span>' : ''}
+              ${v.organic ? '<span class="tag tag-green">🌿 Organic</span>' : ''}
+              ${v.premium ? '<span class="tag tag-gold">⭐ Premium</span>' : ''}
+            </div>
+          </div>
+        </div>
+        <p style="font-size:.85rem;color:var(--text-soft);line-height:1.65;margin-bottom:16px;">${v.desc}</p>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;">
+          ${[['Sweetness',v.profile.sweetness],['Tartness',v.profile.tartness],['Crunch',v.profile.crunch],['Juiciness',v.profile.juice]].map(([label,val]) => `
+            <div style="text-align:center;">
+              <div style="font-size:.7rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">${label}</div>
+              <div class="progress-track"><div class="progress-fill ${val>7?'green':val>4?'gold':'red'}" style="width:${val*10}%;"></div></div>
+              <div style="font-size:.72rem;font-weight:700;margin-top:3px;color:var(--text);">${val}/10</div>
+            </div>`).join('')}
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:.8rem;color:var(--text-muted);">📦 Shelf life: <strong>${v.shelf}</strong></div>
+          <button class="btn btn-outline btn-xs" onclick="event.stopPropagation();window.location.href='marketplace.html'" aria-label="Find ${v.name} suppliers">Find Suppliers →</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterVarieties() {
+  searchTerm = document.getElementById('varietySearch')?.value.toLowerCase() || '';
+  renderAllVarieties();
+}
+
+function setVFilter(filter, el) {
+  activeFilter = filter;
+  document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderAllVarieties();
+}
+
+function openVarietyModal(name) {
+  const v = ALL_VARIETIES.find(x => x.name === name);
+  if (!v) return;
+  window._toast?.show(`${v.emoji} ${v.name} — Origin: ${v.origin} · Season: ${v.season}. View full data by joining free.`, 'info', 5000);
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderAllVarieties(); });
+</script>
+</body>
+</html>

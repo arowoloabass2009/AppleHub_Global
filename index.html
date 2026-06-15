@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>AppleHub Global — Connecting the World's Apple Industry</title>
+  <meta name="description" content="AppleHub Global is the world's largest B2B apple trade marketplace. Connect growers, exporters, importers, and buyers across 100+ countries."/>
+  <meta property="og:title" content="AppleHub Global — Connecting the World's Apple Industry"/>
+  <meta property="og:description" content="The definitive global platform for apple trade, sourcing, logistics, and market intelligence."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/splash.css"/>
+</head>
+<body>
+
+<!-- ════════════════ SPLASH SCREEN ══════════════════════════ -->
+<div id="splash-screen" role="status" aria-label="Loading AppleHub Global">
+  <div class="splash-orb splash-orb-1"></div>
+  <div class="splash-orb splash-orb-2"></div>
+  <div class="splash-orb splash-orb-3"></div>
+  <div class="splash-logo" aria-hidden="true">🍎</div>
+  <div class="splash-name">AppleHub <span>Global</span></div>
+  <div class="splash-tagline">Connecting the World's Apple Industry</div>
+  <div class="splash-loader"><div class="splash-loader-fill"></div></div>
+  <div class="splash-countries" aria-hidden="true">
+    <span class="splash-flag">🇺🇸</span>
+    <span class="splash-flag">🇨🇳</span>
+    <span class="splash-flag">🇳🇿</span>
+    <span class="splash-flag">🇨🇱</span>
+    <span class="splash-flag">🇵🇱</span>
+    <span class="splash-flag">🇮🇷</span>
+  </div>
+</div>
+
+<!-- ════════════════ NAVBAR ═════════════════════════════════ -->
+<nav class="navbar dark-nav" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand" aria-label="AppleHub Global Home">
+      <div class="navbar-logo" aria-hidden="true">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav" role="list">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html"   class="nav-link">Varieties</a></li>
+      <li><a href="directory.html"   class="nav-link">Directory</a></li>
+      <li><a href="trade.html"       class="nav-link">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link">Intelligence</a></li>
+      <li><a href="about.html"       class="nav-link">About</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" onclick="ThemeManager.toggle()">🌙</button>
+      <button class="nav-icon-btn" id="inquiryBtn" aria-label="Inquiry cart" onclick="window.location.href='dashboard.html#rfq'">
+        🗂
+        <span class="badge-dot" id="inquiryCount" style="display:none;">0</span>
+      </button>
+      <a href="login.html"  class="btn btn-glass btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════════════════════════ -->
+<section class="hero" id="home" aria-label="Hero section">
+  <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left Content -->
+      <div class="hero-content animate-fadeInUp">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Live Market · 10M+ Connections · 100+ Countries
+        </div>
+        <div class="hero-eyebrow" aria-hidden="true">
+          <div class="hero-eyebrow-line"></div>
+          <div class="hero-eyebrow-text">Enterprise Apple Trade Platform</div>
+        </div>
+        <h1 class="hero-title display-1">
+          Connecting the<br/>
+          World's <em>Apple</em><br/>
+          Industry
+        </h1>
+        <p class="hero-desc">
+          The definitive global B2B marketplace connecting apple growers, exporters, importers,
+          distributors, and processors across 100+ countries. Trade smarter with AI-powered insights.
+        </p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg">
+            Start Trading Free
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <a href="marketplace.html" class="btn btn-outline-white btn-lg">Browse Market</a>
+        </div>
+        <div class="hero-stats" role="list">
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-val"><span data-counter="10000000">0</span></div>
+            <div class="hero-stat-label">Platform Users</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-val"><span data-counter="150">0</span><span>+</span></div>
+            <div class="hero-stat-label">Apple Varieties</div>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <div class="hero-stat-val">$<span data-counter="2400000000">0</span></div>
+            <div class="hero-stat-label">Trade Volume</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="hero-visual animate-slideInRight" aria-hidden="true">
+        <div class="hero-globe">
+          <div class="globe-ring"></div>
+          <div class="globe-ring"></div>
+          <div class="globe-ring"></div>
+          <div class="globe-core">🍎</div>
+        </div>
+        <!-- Floating Country Cards -->
+        <div class="hero-float-card hfc-1" style="animation-duration:5s;animation-delay:.2s;">
+          <span class="hfc-flag">🇺🇸</span>
+          <div>
+            <div class="hfc-name">Washington, USA</div>
+            <div class="hfc-stat">4,200 MT available</div>
+          </div>
+          <span class="hfc-dot"></span>
+        </div>
+        <div class="hero-float-card hfc-2" style="animation-duration:6s;animation-delay:1s;">
+          <span class="hfc-flag">🇨🇳</span>
+          <div>
+            <div class="hfc-name">Yantai, China</div>
+            <div class="hfc-stat">12,500 MT Fuji</div>
+          </div>
+          <span class="hfc-dot"></span>
+        </div>
+        <div class="hero-float-card hfc-3" style="animation-duration:7s;animation-delay:.5s;">
+          <span class="hfc-flag">🇳🇿</span>
+          <div>
+            <div class="hfc-name">Hawke's Bay, NZ</div>
+            <div class="hfc-stat">Jazz · Envy · Organic</div>
+          </div>
+          <span class="hfc-dot"></span>
+        </div>
+        <div class="hero-float-card hfc-4" style="animation-duration:5.5s;animation-delay:1.5s;">
+          <span class="hfc-flag">🇨🇱</span>
+          <div>
+            <div class="hfc-name">Maule, Chile</div>
+            <div class="hfc-stat">Gala · Pink Lady export</div>
+          </div>
+          <span class="hfc-dot"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ LIVE PRICE TICKER ══════════════════════ -->
+<div class="ticker-bar" role="region" aria-label="Live apple market prices">
+  <div class="container ticker-inner">
+    <span class="ticker-label">🔴 LIVE PRICES</span>
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">🍎 Fuji (China) <span class="t-label">$0.92/kg</span> <span class="t-up">▲1.2%</span></span>
+      <span class="ticker-item">🍏 Granny Smith (USA) <span class="t-label">$1.35/kg</span> <span class="t-up">▲0.8%</span></span>
+      <span class="ticker-item">🍎 Gala (NZ) <span class="t-label">$1.48/kg</span> <span class="t-down">▼0.5%</span></span>
+      <span class="ticker-item">🍎 Pink Lady (Australia) <span class="t-label">$2.10/kg</span> <span class="t-up">▲2.1%</span></span>
+      <span class="ticker-item">🍏 Golden Delicious (Poland) <span class="t-label">$0.65/kg</span> <span class="t-down">▼0.3%</span></span>
+      <span class="ticker-item">🍎 Honeycrisp (USA) <span class="t-label">$3.20/kg</span> <span class="t-up">▲1.8%</span></span>
+      <span class="ticker-item">🍎 Cosmic Crisp (USA) <span class="t-label">$3.80/kg</span> <span class="t-up">▲3.4%</span></span>
+      <span class="ticker-item">🍎 Jazz (NZ) <span class="t-label">$1.95/kg</span> <span class="t-down">▼0.7%</span></span>
+      <span class="ticker-item">🍎 Envy (NZ/USA) <span class="t-label">$2.40/kg</span> <span class="t-up">▲1.5%</span></span>
+      <span class="ticker-item">🍎 Ambrosia (Canada) <span class="t-label">$2.25/kg</span> <span class="t-up">▲0.9%</span></span>
+      <span class="ticker-item">🍎 Red Delicious (Iran) <span class="t-label">$0.72/kg</span> <span class="t-up">▲0.2%</span></span>
+      <span class="ticker-item">🍏 Braeburn (Chile) <span class="t-label">$0.98/kg</span> <span class="t-down">▼1.1%</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ TRUST STRIP ════════════════════════════ -->
+<div class="trust-strip" role="region" aria-label="Platform credentials">
+  <div class="container">
+    <div class="trust-items">
+      <div class="trust-item"><span>🔒</span> SSL Encrypted · GDPR Compliant</div>
+      <div class="trust-item"><span>✓</span> ISO 27001 Certified</div>
+      <div class="trust-item"><span>🌍</span> 100+ Countries</div>
+      <div class="trust-item"><span>🤝</span> Verified Suppliers</div>
+      <div class="trust-item"><span>💳</span> Escrow Protection</div>
+      <div class="trust-item"><span>🤖</span> AI-Powered Matching</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PLATFORM STATS ═════════════════════════ -->
+<section class="section" style="background:var(--surface);" aria-label="Platform statistics">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-red mb-12">🌐 Global Scale</span>
+      <h2 class="display-3">The World Trades Apples Here</h2>
+      <div class="divider"></div>
+      <p class="lead">AppleHub Global is the most comprehensive digital ecosystem for the international apple industry.</p>
+    </div>
+    <div class="grid-4 reveal" role="list">
+      <div class="kpi-card" role="listitem">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-val"><span data-counter="47000">0</span></div>
+            <div class="kpi-label">Verified Suppliers</div>
+          </div>
+          <div class="kpi-icon green">🌿</div>
+        </div>
+        <div class="kpi-change up">↑ 12% this quarter</div>
+      </div>
+      <div class="kpi-card" role="listitem">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-val"><span data-counter="2400000">0</span></div>
+            <div class="kpi-label">Active Listings</div>
+          </div>
+          <div class="kpi-icon red">🍎</div>
+        </div>
+        <div class="kpi-change up">↑ 8% this month</div>
+      </div>
+      <div class="kpi-card" role="listitem">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-val"><span data-counter="189">0</span></div>
+            <div class="kpi-label">Countries Covered</div>
+          </div>
+          <div class="kpi-icon gold">🌍</div>
+        </div>
+        <div class="kpi-change up">↑ 5 new this year</div>
+      </div>
+      <div class="kpi-card" role="listitem">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-val">$<span data-counter="2400000000">0</span></div>
+            <div class="kpi-label">Trade Volume (2025)</div>
+          </div>
+          <div class="kpi-icon blue">💰</div>
+        </div>
+        <div class="kpi-change up">↑ 34% YoY growth</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ APPLE VARIETY SHOWCASE ═════════════════ -->
+<section class="section" style="background:var(--bg);" aria-label="Apple variety catalogue">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-green mb-12">🍎 Variety Catalogue</span>
+      <h2 class="display-3">World's Largest Apple Variety Database</h2>
+      <div class="divider divider-green"></div>
+      <p class="lead">Explore 150+ apple varieties with full nutritional data, taste profiles, harvest seasons, and global market demand analytics.</p>
+    </div>
+
+    <div class="tab-bar reveal" role="tablist">
+      <div class="tab-pill active" role="tab" aria-selected="true" onclick="filterVarieties('all',this)">All Varieties</div>
+      <div class="tab-pill" role="tab" onclick="filterVarieties('premium',this)">Premium</div>
+      <div class="tab-pill" role="tab" onclick="filterVarieties('organic',this)">Organic Certified</div>
+      <div class="tab-pill" role="tab" onclick="filterVarieties('export',this)">Export Ready</div>
+      <div class="tab-pill" role="tab" onclick="filterVarieties('new',this)">New Varieties</div>
+    </div>
+
+    <div class="grid-4 reveal" id="varietiesGrid" role="list">
+      <!-- Variety cards injected by JS -->
+    </div>
+
+    <div class="text-center mt-40 reveal">
+      <a href="varieties.html" class="btn btn-outline btn-lg">Explore All 150+ Varieties →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ HOW IT WORKS ════════════════════════════ -->
+<section class="section" style="background:var(--surface);" aria-label="How the platform works">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-red mb-12">⚡ Platform Flow</span>
+      <h2 class="display-3">Trade Apple, Globally, Simply</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-4 reveal">
+      <div class="feature-card">
+        <div class="feature-icon fi-red">🔍</div>
+        <div class="feature-title">1. Search & Discover</div>
+        <p class="feature-desc">Use AI-powered search to find the exact apple variety, origin, certification, and quantity you need from millions of verified listings worldwide.</p>
+        <div class="mt-16"><a href="marketplace.html" class="btn btn-outline btn-sm">Browse Market →</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">📋</div>
+        <div class="feature-title">2. Submit RFQ</div>
+        <p class="feature-desc">Post your procurement requirements and receive competitive quotes from verified global suppliers within 24 hours. AI matches you to the best fit.</p>
+        <div class="mt-16"><a href="rfq.html" class="btn btn-outline btn-sm">Post RFQ →</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-gold">🤝</div>
+        <div class="feature-title">3. Negotiate & Close</div>
+        <p class="feature-desc">Negotiate directly through our secure messaging platform. Use our built-in contract templates and digital signature tools for seamless deal closure.</p>
+        <div class="mt-16"><a href="signup.html" class="btn btn-outline btn-sm">Get Started →</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-blue">🚢</div>
+        <div class="feature-title">4. Ship & Track</div>
+        <p class="feature-desc">Coordinate cold chain logistics, book freight, manage customs documentation, and track your shipment in real-time from farm to destination.</p>
+        <div class="mt-16"><a href="trade.html" class="btn btn-outline btn-sm">Trade Centre →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TOP SUPPLIERS ══════════════════════════ -->
+<section class="section" style="background:var(--bg);" aria-label="Top global suppliers">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">⭐ Verified Suppliers</span>
+      <h2 class="display-3">Top Global Apple Suppliers</h2>
+      <div class="divider"></div>
+      <p class="lead">Every supplier on AppleHub Global is identity-verified, quality-audited, and trade-rated by our network.</p>
+    </div>
+    <div class="grid-4 reveal" role="list" id="suppliersGrid">
+      <!-- Injected by JS -->
+    </div>
+    <div class="text-center mt-40 reveal">
+      <a href="directory.html" class="btn btn-green btn-lg">View Full Business Directory →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FEATURES GRID ══════════════════════════ -->
+<section class="section section-charcoal" aria-label="Platform features">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">✨ Enterprise Features</span>
+      <h2 class="display-3 text-white">Everything You Need to Trade Apples Globally</h2>
+      <div class="divider"></div>
+      <p style="color:rgba(255,255,255,.65);max-width:600px;margin:0 auto;font-size:1.05rem;">From AI-powered procurement to cold chain logistics — the complete enterprise toolkit for the global apple industry.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="feature-card glass-dark">
+        <div class="feature-icon fi-red">🤖</div>
+        <div class="feature-title text-white">AI Trade Intelligence</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">AI-powered supplier matching, price forecasting, demand prediction, and quality assessment. Our RAG architecture learns from billions of trade data points.</p>
+      </div>
+      <div class="feature-card glass-dark">
+        <div class="feature-icon fi-green">🌐</div>
+        <div class="feature-title text-white">Global B2B Marketplace</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">100+ countries, 150+ varieties, multi-currency support. B2B, B2C, B2G and cross-border trade with escrow-protected payments.</p>
+      </div>
+      <div class="feature-card glass-dark">
+        <div class="feature-icon fi-gold">📊</div>
+        <div class="feature-title text-white">Market Intelligence</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">Daily price feeds, export/import statistics, trend reports, and interactive dashboards powered by real-time global market data.</p>
+      </div>
+      <div class="feature-card glass-dark">
+        <div class="feature-icon fi-blue">📋</div>
+        <div class="feature-title text-white">Digital Trade Centre</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">Export certificates, phytosanitary documents, customs guidance, inspection reports, and country-specific trade regulation database.</p>
+      </div>
+      <div class="feature-card glass-dark">
+        <div class="feature-icon" style="background:rgba(45,139,78,.15);">❄️</div>
+        <div class="feature-title text-white">Cold Chain Logistics</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">Integrated freight booking, cold storage management, real-time temperature monitoring, and end-to-end shipment tracking for perishable cargo.</p>
+      </div>
+      <div class="feature-card glass-dark">
+        <div class="feature-icon" style="background:rgba(212,175,55,.15);">🔐</div>
+        <div class="feature-title text-white">Enterprise Security</div>
+        <p class="feature-desc" style="color:rgba(255,255,255,.6);">GDPR, CCPA, SOC 2 compliant. MFA, role-based access, fraud detection, and AES-256 data encryption. ISO 27001 certified infrastructure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TRADE TYPES ════════════════════════════ -->
+<section class="section" style="background:var(--surface);" aria-label="Trade types supported">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-red mb-12">🔄 Trade Models</span>
+      <h2 class="display-3">Every Trade Model, One Platform</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-5 reveal" role="list">
+      <div class="card card-sm text-center" role="listitem" style="border-top:3px solid var(--apple-red);">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🏭</div>
+          <div class="badge badge-red mb-8">B2B</div>
+          <h4 style="font-size:.95rem;margin-bottom:6px;">Business to Business</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Bulk wholesale trade between growers, exporters, distributors and manufacturers.</p>
+        </div>
+      </div>
+      <div class="card card-sm text-center" role="listitem" style="border-top:3px solid var(--green);">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🛒</div>
+          <div class="badge badge-green mb-8">B2C</div>
+          <h4 style="font-size:.95rem;margin-bottom:6px;">Business to Consumer</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Direct farm-to-consumer sales. Specialty and premium apple retail marketplace.</p>
+        </div>
+      </div>
+      <div class="card card-sm text-center" role="listitem" style="border-top:3px solid var(--gold);">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:12px;">👥</div>
+          <div class="badge badge-gold mb-8">C2C</div>
+          <h4 style="font-size:.95rem;margin-bottom:6px;">Consumer to Consumer</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Peer-to-peer trading, small farm cooperatives, and community orchard networks.</p>
+        </div>
+      </div>
+      <div class="card card-sm text-center" role="listitem" style="border-top:3px solid var(--info);">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🏛️</div>
+          <div class="badge badge-blue mb-8">B2G</div>
+          <h4 style="font-size:.95rem;margin-bottom:6px;">Business to Government</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Government procurement, food security programs, and public sector apple supply.</p>
+        </div>
+      </div>
+      <div class="card card-sm text-center" role="listitem" style="border-top:3px solid var(--charcoal);">
+        <div class="card-body">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🌐</div>
+          <div class="badge badge-dark mb-8">G2B</div>
+          <h4 style="font-size:.95rem;margin-bottom:6px;">Government to Business</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Agricultural subsidies, export support programmes, and trade facilitation services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ INTELLIGENCE TEASER ════════════════════ -->
+<section class="section" style="background:var(--bg);" aria-label="Market intelligence preview">
+  <div class="container">
+    <div class="grid-2" style="gap:64px;align-items:center;">
+      <div class="reveal-left">
+        <span class="badge badge-green mb-12">📊 Market Intelligence</span>
+        <h2 class="display-3">Data-Driven Apple Trade Decisions</h2>
+        <div class="divider divider-left divider-green"></div>
+        <p class="lead">Access real-time price feeds from 50+ global apple markets, supply-demand forecasts, export statistics, and AI-generated trade recommendations.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius);background:var(--green-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📈</div>
+            <div>
+              <div style="font-weight:700;font-size:.95rem;">Daily Price Feeds</div>
+              <div style="font-size:.82rem;color:var(--text-muted);">Live data from 50+ global markets updated every 15 minutes</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius);background:var(--apple-red-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">🔮</div>
+            <div>
+              <div style="font-weight:700;font-size:.95rem;">AI Price Forecasts</div>
+              <div style="font-size:.82rem;color:var(--text-muted);">6-month demand and price predictions with 87% accuracy</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:var(--radius);background:var(--gold-pale);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📋</div>
+            <div>
+              <div style="font-weight:700;font-size:.95rem;">Export Reports</div>
+              <div style="font-size:.82rem;color:var(--text-muted);">Detailed country-by-country trade flow analysis and rankings</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-32">
+          <a href="intelligence.html" class="btn btn-green btn-lg">Explore Intelligence Centre →</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div style="background:var(--charcoal);padding:18px 24px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="color:#fff;font-weight:700;font-size:.9rem;">🌍 Global Apple Price Index — Live</span>
+            <span class="badge badge-live">● LIVE</span>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div style="padding:4px 0;">
+              <div class="price-ticker-row" style="padding:14px 24px;">
+                <span class="pticker-flag">🇺🇸</span>
+                <div class="pticker-info"><div class="pticker-name">Washington Fuji</div><div class="pticker-variety">Premium · Export Grade A</div></div>
+                <div><div class="pticker-price">$1.24/kg</div><div class="pticker-change up">▲ 1.8%</div></div>
+              </div>
+              <div class="price-ticker-row" style="padding:14px 24px;">
+                <span class="pticker-flag">🇨🇳</span>
+                <div class="pticker-info"><div class="pticker-name">Yantai Fuji</div><div class="pticker-variety">Standard · FOB Qingdao</div></div>
+                <div><div class="pticker-price">$0.88/kg</div><div class="pticker-change down">▼ 0.5%</div></div>
+              </div>
+              <div class="price-ticker-row" style="padding:14px 24px;">
+                <span class="pticker-flag">🇳🇿</span>
+                <div class="pticker-info"><div class="pticker-name">NZ Jazz</div><div class="pticker-variety">Club Variety · Certified</div></div>
+                <div><div class="pticker-price">$1.95/kg</div><div class="pticker-change up">▲ 0.9%</div></div>
+              </div>
+              <div class="price-ticker-row" style="padding:14px 24px;">
+                <span class="pticker-flag">🇵🇱</span>
+                <div class="pticker-info"><div class="pticker-name">Polish Jonagold</div><div class="pticker-variety">Conventional · EU Export</div></div>
+                <div><div class="pticker-price">$0.71/kg</div><div class="pticker-change up">▲ 0.4%</div></div>
+              </div>
+              <div class="price-ticker-row" style="padding:14px 24px;">
+                <span class="pticker-flag">🇨🇱</span>
+                <div class="pticker-info"><div class="pticker-name">Chilean Gala</div><div class="pticker-variety">Counter-season · FOB Santiago</div></div>
+                <div><div class="pticker-price">$1.05/kg</div><div class="pticker-change down">▼ 1.2%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ RFQ CTA SECTION ════════════════════════ -->
+<section class="section section-red" aria-label="Request for quotation">
+  <div class="container">
+    <div class="grid-2" style="gap:64px;align-items:center;">
+      <div class="reveal-left">
+        <span class="badge mb-12" style="background:rgba(255,255,255,.15);color:#fff;">📋 Smart RFQ System</span>
+        <h2 class="display-3 text-white">Need 500 Tonnes of Fuji Apples?</h2>
+        <p style="color:rgba(255,255,255,.8);font-size:1.1rem;line-height:1.8;margin:20px 0;">
+          Post your procurement requirement in 2 minutes. Our AI engine instantly matches you with verified suppliers, sends RFQ notifications, and collects competitive quotes — all in one place.
+        </p>
+        <ul style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px;" role="list">
+          <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.95rem;"><span style="color:var(--gold);">✓</span> Instant AI supplier matching from 47,000+ verified sources</li>
+          <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.95rem;"><span style="color:var(--gold);">✓</span> Receive quotes within 24 hours from multiple suppliers</li>
+          <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.95rem;"><span style="color:var(--gold);">✓</span> Side-by-side price, quality and logistics comparison</li>
+          <li style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:.95rem;"><span style="color:var(--gold);">✓</span> Secure escrow payment protection on every deal</li>
+        </ul>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="rfq.html" class="btn btn-gold btn-lg">Post RFQ Now — Free</a>
+          <a href="signup.html" class="btn btn-outline-white btn-lg">Create Account</a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="glass-dark" style="padding:32px;border:1px solid rgba(255,255,255,.15);">
+          <div class="badge mb-16" style="background:rgba(45,139,78,.2);color:#6ee7b7;">⚡ Quick RFQ</div>
+          <h3 style="color:#fff;margin-bottom:20px;font-size:1.1rem;">Submit Your Requirement</h3>
+          <div class="form-group">
+            <label class="form-label" style="color:rgba(255,255,255,.7);">Apple Variety</label>
+            <select class="form-control form-select" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;" id="quickRfqVariety">
+              <option style="background:#1e2235;">Fuji</option>
+              <option style="background:#1e2235;">Gala</option>
+              <option style="background:#1e2235;">Granny Smith</option>
+              <option style="background:#1e2235;">Honeycrisp</option>
+              <option style="background:#1e2235;">Pink Lady</option>
+              <option style="background:#1e2235;">Red Delicious</option>
+              <option style="background:#1e2235;">Golden Delicious</option>
+              <option style="background:#1e2235;">Cosmic Crisp</option>
+              <option style="background:#1e2235;">Other / Multiple</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" style="color:rgba(255,255,255,.7);">Quantity (MT)</label>
+              <input type="number" class="form-control" placeholder="e.g. 500" id="quickRfqQty"
+                style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="color:rgba(255,255,255,.7);">Destination</label>
+              <input type="text" class="form-control" placeholder="e.g. Dubai, UAE" id="quickRfqDest"
+                style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff;"/>
+            </div>
+          </div>
+          <button class="btn btn-gold w-full btn-lg" onclick="submitQuickRFQ()">
+            Find Suppliers & Get Quotes →
+          </button>
+          <p style="text-align:center;margin-top:12px;font-size:.78rem;color:rgba(255,255,255,.45);">Free to post · No obligation · 24hr response</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ TESTIMONIALS ════════════════════════════ -->
+<section class="section" style="background:var(--surface);" aria-label="Customer testimonials">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-gold mb-12">💬 Success Stories</span>
+      <h2 class="display-3">Trusted by Industry Leaders Worldwide</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:1.5rem;color:var(--gold);margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:.95rem;color:var(--text-soft);line-height:1.75;margin-bottom:20px;">"AppleHub Global connected our Yantai orchards directly to retailers in 23 countries. Our export volume grew 340% in 18 months. The AI matching is extraordinary."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--apple-red),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;font-family:var(--font-display);">L</div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;">Li Wei Zhang</div>
+              <div style="font-size:.78rem;color:var(--text-muted);">CEO, Yantai Golden Orchards · China 🇨🇳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:1.5rem;color:var(--gold);margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:.95rem;color:var(--text-soft);line-height:1.75;margin-bottom:20px;">"We sourced 1,200 tonnes of organic Pink Lady through the RFQ system in 72 hours. Verification process gave us full confidence in every supplier. Game-changing platform."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;font-family:var(--font-display);">S</div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;">Sarah Mitchell</div>
+              <div style="font-size:.78rem;color:var(--text-muted);">Procurement Director, FreshCo Europe · UK 🇬🇧</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:1.5rem;color:var(--gold);margin-bottom:12px;">★★★★★</div>
+          <p style="font-size:.95rem;color:var(--text-soft);line-height:1.75;margin-bottom:20px;">"The cold chain logistics module alone saved us $280K in spoilage last season. Real-time temperature monitoring and automated alerts are simply best-in-class."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--charcoal),var(--apple-red));display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff;font-family:var(--font-display);">A</div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem;">Ahmed Al-Rashidi</div>
+              <div style="font-size:.78rem;color:var(--text-muted);">COO, Gulf Fresh Imports · UAE 🇦🇪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ WHO WE SERVE ════════════════════════════ -->
+<section class="section" style="background:var(--bg);" aria-label="Who uses AppleHub Global">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-green mb-12">🌿 Our Ecosystem</span>
+      <h2 class="display-3">Serving Every Link in the Apple Value Chain</h2>
+      <div class="divider divider-green"></div>
+    </div>
+    <div class="grid-4 reveal" id="whoWeServeGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ AI ASSISTANT ════════════════════════════ -->
+<div id="ai-assistant-panel" style="position:fixed;bottom:90px;right:28px;width:380px;max-height:520px;z-index:500;background:var(--surface);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;transform:scale(0) translateY(20px);transform-origin:bottom right;transition:transform .3s;opacity:0;" role="dialog" aria-label="AI Assistant" aria-live="polite">
+  <div style="background:linear-gradient(135deg,var(--charcoal),var(--apple-red-dark));padding:16px 20px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:1.5rem;">🤖</span>
+      <div>
+        <div style="font-weight:800;color:#fff;font-size:.95rem;">AppleHub AI Assistant</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.6);">Powered by GPT-4 · Apple Trade Expert</div>
+      </div>
+    </div>
+    <button onclick="window._ai?.close()" style="background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.8rem;" aria-label="Close assistant">✕</button>
+  </div>
+  <div id="ai-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:200px;" role="log">
+    <div class="ai-msg ai-msg-ai" style="display:flex;gap:8px;align-items:flex-start;">
+      <span style="font-size:1.2rem;flex-shrink:0;">🍎</span>
+      <div style="background:var(--bg-alt);padding:10px 14px;border-radius:0 var(--radius) var(--radius) var(--radius);font-size:.875rem;color:var(--text-soft);line-height:1.55;max-width:90%;">Hello! I'm your AppleHub AI Trade Assistant. Ask me about apple prices, suppliers, trade regulations, or market trends in any country.</div>
+    </div>
+  </div>
+  <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;">
+    <input type="text" id="ai-input" placeholder="Ask about apple trade…" style="flex:1;border:1.5px solid var(--border);border-radius:var(--radius-full);padding:9px 16px;font-size:.875rem;outline:none;" onkeypress="if(event.key==='Enter'){sendAIMessage()}" aria-label="Ask AI assistant"/>
+    <button onclick="sendAIMessage()" style="background:var(--apple-red);color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:.9rem;flex-shrink:0;" aria-label="Send message">→</button>
+  </div>
+</div>
+
+<!-- AI Toggle Button -->
+<button onclick="toggleAI()" style="position:fixed;bottom:28px;right:28px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--apple-red),var(--apple-red-dark));color:#fff;border:none;font-size:1.5rem;cursor:pointer;z-index:501;box-shadow:var(--shadow-red),0 0 0 0 rgba(196,30,58,.4);animation:ai-pulse 2s ease-in-out infinite;" aria-label="Open AI assistant" aria-expanded="false">🤖</button>
+<style>
+  @keyframes ai-pulse { 0%,100%{box-shadow:var(--shadow-red),0 0 0 0 rgba(196,30,58,.4);} 50%{box-shadow:var(--shadow-red),0 0 0 10px rgba(196,30,58,.0);} }
+  #ai-assistant-panel.open{transform:scale(1) translateY(0);opacity:1;}
+  .ai-msg-user{justify-content:flex-end;display:flex;}
+  .ai-msg-user .ai-msg-bubble{background:var(--apple-red);color:#fff;padding:10px 14px;border-radius:var(--radius) 0 var(--radius) var(--radius);font-size:.875rem;line-height:1.55;max-width:85%;}
+  .ai-msg-ai{display:flex;gap:8px;align-items:flex-start;}
+  .ai-msg-ai .ai-msg-bubble{background:var(--bg-alt);padding:10px 14px;border-radius:0 var(--radius) var(--radius) var(--radius);font-size:.875rem;color:var(--text-soft);line-height:1.55;max-width:90%;}
+</style>
+
+<!-- ════════════════ FINAL CTA ═══════════════════════════════ -->
+<section style="background:linear-gradient(135deg,var(--charcoal) 0%,var(--charcoal-mid) 40%,var(--green-dark) 100%);padding:96px 0;" aria-label="Call to action">
+  <div class="container text-center">
+    <div class="reveal">
+      <span class="badge mb-16" style="background:rgba(212,175,55,.2);color:var(--gold);">🚀 Join 10 Million+ Members</span>
+      <h2 class="display-2 text-white" style="margin-bottom:16px;">Start Trading Apples Globally Today</h2>
+      <p style="color:rgba(255,255,255,.65);font-size:1.15rem;max-width:600px;margin:0 auto 40px;line-height:1.8;">Join the world's largest apple trade ecosystem. Free for buyers. Competitive plans for sellers and exporters. No setup fees. Cancel anytime.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+        <a href="marketplace.html" class="btn btn-gold btn-lg">Explore Marketplace</a>
+        <a href="about.html" class="btn btn-outline-white btn-lg">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ══════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div>
+          <div class="footer-logo-block">
+            <div class="navbar-logo footer-logo" aria-hidden="true">🍎</div>
+            <div>
+              <div class="footer-brand-name">AppleHub <span>Global</span></div>
+              <div style="font-size:.65rem;color:rgba(255,255,255,.35);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;">World's Apple Marketplace</div>
+            </div>
+          </div>
+          <p class="footer-desc">The definitive global B2B marketplace connecting every participant in the apple industry value chain. Trade, source, and analyse — all in one platform.</p>
+          <div class="footer-social" role="list">
+            <a href="#" aria-label="LinkedIn" role="listitem">in</a>
+            <a href="#" aria-label="Twitter/X" role="listitem">𝕏</a>
+            <a href="#" aria-label="Facebook" role="listitem">f</a>
+            <a href="#" aria-label="YouTube" role="listitem">▶</a>
+            <a href="#" aria-label="Instagram" role="listitem">📷</a>
+          </div>
+        </div>
+        <!-- Marketplace -->
+        <div>
+          <div class="footer-heading">Marketplace</div>
+          <ul class="footer-links" role="list">
+            <li><a href="marketplace.html">Browse Listings</a></li>
+            <li><a href="varieties.html">Apple Varieties</a></li>
+            <li><a href="rfq.html">Post RFQ</a></li>
+            <li><a href="directory.html">Supplier Directory</a></li>
+            <li><a href="trade.html">Trade Centre</a></li>
+            <li><a href="intelligence.html">Market Prices</a></li>
+          </ul>
+        </div>
+        <!-- Platform -->
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links" role="list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#team">Our Team</a></li>
+            <li><a href="about.html#careers">Careers</a></li>
+            <li><a href="about.html#press">Press</a></li>
+            <li><a href="about.html#partners">Partners</a></li>
+            <li><a href="about.html#investors">Investors</a></li>
+          </ul>
+        </div>
+        <!-- Support -->
+        <div>
+          <div class="footer-heading">Support</div>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Help Centre</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">Compliance</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">System Status</a></li>
+          </ul>
+        </div>
+        <!-- Legal -->
+        <div>
+          <div class="footer-heading">Legal</div>
+          <ul class="footer-links" role="list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">GDPR / CCPA</a></li>
+            <li><a href="#">Trade Compliance</a></li>
+            <li><a href="#">Data Processing</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved. Registered in England & Wales.</div>
+      <div class="footer-certs" role="list">
+        <div class="footer-cert" role="listitem">ISO 27001</div>
+        <div class="footer-cert" role="listitem">SOC 2</div>
+        <div class="footer-cert" role="listitem">GDPR</div>
+        <div class="footer-cert" role="listitem">SSL</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+// ── Apple Varieties Data ──────────────────────────────────────
+const VARIETIES = [
+  { name: 'Fuji',          origin: 'Japan / China',    color: '#C41E3A', tags: ['Sweet','Firm','Export Ready'], cat: ['all','export'] },
+  { name: 'Gala',          origin: 'New Zealand',       color: '#E84060', tags: ['Mild','Crisp','Premium'],     cat: ['all','premium'] },
+  { name: 'Granny Smith',  origin: 'Australia / USA',   color: '#2D8B4E', tags: ['Tart','Green','Organic'],     cat: ['all','organic'] },
+  { name: 'Honeycrisp',    origin: 'USA',               color: '#D4AF37', tags: ['Premium','Sweet-Tart','New'],  cat: ['all','premium','new'] },
+  { name: 'Pink Lady',     origin: 'Australia',         color: '#FF69B4', tags: ['Premium','Club','Export'],    cat: ['all','premium','export'] },
+  { name: 'Cosmic Crisp',  origin: 'Washington, USA',   color: '#8B0000', tags: ['New','Premium','Crisp'],      cat: ['all','new','premium'] },
+  { name: 'Envy',          origin: 'New Zealand / USA', color: '#C41E3A', tags: ['Club','Premium','Sweet'],     cat: ['all','premium'] },
+  { name: 'Jazz',          origin: 'New Zealand',       color: '#E84060', tags: ['Club','Export','Crunchy'],    cat: ['all','export'] },
+];
+
+function renderVarieties(filter = 'all') {
+  const grid = document.getElementById('varietiesGrid');
+  if (!grid) return;
+  const visible = VARIETIES.filter(v => v.cat.includes(filter));
+  grid.innerHTML = visible.map(v => `
+    <div class="variety-card" role="listitem" style="background:linear-gradient(145deg,${v.color}22,${v.color}44);" onclick="window.location.href='varieties.html'" aria-label="${v.name} apple variety">
+      <div class="vc-bg" aria-hidden="true">🍎</div>
+      <div class="vc-overlay"></div>
+      <div class="vc-content">
+        <div class="vc-name">${v.name}</div>
+        <div class="vc-origin">📍 ${v.origin}</div>
+        <div class="vc-tags">
+          ${v.tags.map(t => `<span class="vc-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterVarieties(cat, el) {
+  document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderVarieties(cat);
+}
+
+// ── Suppliers Data ──────────────────────────────────────────
+const SUPPLIERS = [
+  { flag:'🇨🇳', name:'Yantai Golden Orchards', country:'Yantai, China', volume:'45,000 MT', varieties:'8', rating:'4.9', badges:['Verified','Export Certified','ISO 9001'] },
+  { flag:'🇺🇸', name:'Pacific Crest Apple Co.', country:'Washington, USA', volume:'32,000 MT', varieties:'12', rating:'4.8', badges:['Premium','Organic Certified','USDA'] },
+  { flag:'🇳🇿', name:'Hawke\'s Bay Exports Ltd', country:'Hawke\'s Bay, NZ', volume:'18,500 MT', varieties:'6', rating:'5.0', badges:['Jazz Club','Envy Licensed','GlobalGAP'] },
+  { flag:'🇨🇱', name:'Maule Valley Fresh', country:'Maule, Chile', volume:'28,000 MT', varieties:'10', rating:'4.7', badges:['Counter-Season','Fair Trade','Rainforest'] },
+];
+
+function renderSuppliers() {
+  const grid = document.getElementById('suppliersGrid');
+  if (!grid) return;
+  grid.innerHTML = SUPPLIERS.map(s => `
+    <div class="supplier-card" role="listitem" onclick="window.location.href='directory.html'" aria-label="${s.name}">
+      <div class="sc-flag" aria-hidden="true">${s.flag}</div>
+      <div class="sc-name">${s.name}</div>
+      <div class="sc-country"><span>📍</span>${s.country}</div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="sc-stat-val">${s.volume}</div><div class="sc-stat-key">Annual Vol.</div></div>
+        <div class="sc-stat"><div class="sc-stat-val">${s.varieties}</div><div class="sc-stat-key">Varieties</div></div>
+        <div class="sc-stat"><div class="sc-stat-val">⭐${s.rating}</div><div class="sc-stat-key">Rating</div></div>
+      </div>
+      <div class="sc-badges">${s.badges.map(b => `<span class="sc-badge">✓ ${b}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ── Who We Serve ─────────────────────────────────────────────
+const WHO_WE_SERVE = [
+  { icon:'🌱', title:'Growers & Farmers',        desc:'Sell your harvest directly to global buyers. Bypass middlemen. Get fair prices for your apples.' },
+  { icon:'🚢', title:'Exporters',                desc:'Access import markets in 100+ countries. Manage documentation and logistics from one platform.' },
+  { icon:'🏭', title:'Juice Manufacturers',      desc:'Source consistent quality, large volumes of processing-grade apples from verified suppliers.' },
+  { icon:'🏪', title:'Supermarkets & Retailers', desc:'Source premium branded varieties direct from certified growers with full traceability.' },
+  { icon:'🏨', title:'Hotels & Restaurants',     desc:'Specialty and organic apple sourcing for premium foodservice operations worldwide.' },
+  { icon:'❄️', title:'Cold Storage Providers',   desc:'List your facilities, manage bookings, and connect with exporters needing refrigerated storage.' },
+  { icon:'📦', title:'Packaging Suppliers',      desc:'Reach apple growers and exporters globally. Showcase your sustainable packaging solutions.' },
+  { icon:'🚛', title:'Logistics Providers',      desc:'Offer your cold chain and freight services to thousands of apple shippers on the platform.' },
+];
+
+function renderWhoWeServe() {
+  const grid = document.getElementById('whoWeServeGrid');
+  if (!grid) return;
+  grid.innerHTML = WHO_WE_SERVE.map((w, i) => `
+    <div class="feature-card reveal" style="animation-delay:${i*.07}s;" role="listitem">
+      <div class="feature-icon ${['fi-red','fi-green','fi-gold','fi-blue','fi-red','fi-green','fi-gold','fi-blue'][i]}" aria-hidden="true">${w.icon}</div>
+      <div class="feature-title">${w.title}</div>
+      <p class="feature-desc">${w.desc}</p>
+    </div>`).join('');
+}
+
+// ── Quick RFQ ────────────────────────────────────────────────
+function submitQuickRFQ() {
+  const variety = document.getElementById('quickRfqVariety')?.value || 'Fuji';
+  const qty = document.getElementById('quickRfqQty')?.value;
+  const dest = document.getElementById('quickRfqDest')?.value;
+  if (!qty || !dest) { window._toast?.show('Please fill in quantity and destination.', 'warning'); return; }
+  window._toast?.show(`RFQ submitted: ${qty} MT of ${variety} to ${dest}. Redirecting to account creation…`, 'success', 3000);
+  setTimeout(() => window.location.href = 'signup.html', 2000);
+}
+
+// ── AI Assistant ─────────────────────────────────────────────
+function toggleAI() {
+  window._ai?.toggle();
+  const panel = document.getElementById('ai-assistant-panel');
+  const btn = document.querySelector('[onclick="toggleAI()"]');
+  if (btn) btn.setAttribute('aria-expanded', panel?.classList.contains('open') ? 'true' : 'false');
+}
+function sendAIMessage() {
+  const input = document.getElementById('ai-input');
+  if (!input || !input.value.trim()) return;
+  window._ai?.sendMessage(input.value.trim());
+}
+
+// ── Init ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderVarieties();
+  renderSuppliers();
+  renderWhoWeServe();
+  // Ticker duplication
+  const ticker = document.getElementById('tickerTrack');
+  if (ticker) {
+    ticker.innerHTML += ticker.innerHTML;
+  }
+  // Refresh scroll animations after dynamic content
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+      new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+      }, { threshold: 0.08 }).observe(el);
+    });
+  }, 100);
+});
+</script>
+</body>
+</html>

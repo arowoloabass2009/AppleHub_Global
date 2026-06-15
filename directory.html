@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Business Directory — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html" class="nav-link">Varieties</a></li>
+      <li><a href="directory.html" class="nav-link active">Directory</a></li>
+      <li><a href="trade.html" class="nav-link">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link">Intelligence</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="ThemeManager.toggle()" aria-label="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Header -->
+<div style="background:linear-gradient(135deg,var(--charcoal),var(--green-dark));padding:calc(var(--navbar-h)+60px) 0 60px;">
+  <div class="container text-center">
+    <span class="badge mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">📂 Global Directory</span>
+    <h1 class="display-2" style="color:#fff;">World's Apple Business Directory</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;max-width:580px;margin:14px auto;">47,000+ verified growers, exporters, importers, distributors, and service providers across 100+ countries.</p>
+    <!-- Directory Search -->
+    <div style="max-width:600px;margin:24px auto 0;display:flex;gap:0;background:var(--surface);border-radius:var(--radius-full);overflow:hidden;box-shadow:var(--shadow-xl);">
+      <input type="text" id="dirSearch" placeholder="Search companies, farms, suppliers…" style="flex:1;padding:16px 24px;border:none;outline:none;font-size:.95rem;background:transparent;font-family:var(--font);" aria-label="Search directory" oninput="searchDirectory()"/>
+      <button onclick="searchDirectory()" style="padding:16px 28px;background:var(--apple-red);color:#fff;border:none;font-size:.95rem;font-weight:700;cursor:pointer;font-family:var(--font-display);" aria-label="Search">🔍 Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Tabs -->
+<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:0;position:sticky;top:var(--navbar-h);z-index:50;">
+  <div class="container">
+    <div style="display:flex;overflow-x:auto;scrollbar-width:none;gap:0;" role="tablist">
+      <div class="cat-pill active" onclick="setDirCat('all',this)" role="tab">🌐 All Businesses</div>
+      <div class="cat-pill" onclick="setDirCat('grower',this)" role="tab">🌱 Growers</div>
+      <div class="cat-pill" onclick="setDirCat('exporter',this)" role="tab">🚢 Exporters</div>
+      <div class="cat-pill" onclick="setDirCat('importer',this)" role="tab">📦 Importers</div>
+      <div class="cat-pill" onclick="setDirCat('distributor',this)" role="tab">🏭 Distributors</div>
+      <div class="cat-pill" onclick="setDirCat('retailer',this)" role="tab">🏪 Retailers</div>
+      <div class="cat-pill" onclick="setDirCat('logistics',this)" role="tab">🚛 Logistics</div>
+      <div class="cat-pill" onclick="setDirCat('coldstorage',this)" role="tab">❄️ Cold Storage</div>
+      <div class="cat-pill" onclick="setDirCat('packaging',this)" role="tab">📦 Packaging</div>
+    </div>
+  </div>
+</div>
+
+<!-- Filters + Listings -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;">
+      <div>
+        <span id="dirCount" style="font-size:.9rem;color:var(--text-muted);font-weight:600;">Showing 47,000+ businesses</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;" role="group" aria-label="Filter buttons">
+        <button class="btn btn-outline btn-sm" id="verifiedFilterBtn" onclick="toggleVerifiedFilter(this)">✓ Verified Only</button>
+        <select class="form-control form-select" style="width:auto;padding:8px 14px;font-size:.85rem;" id="countryFilter" onchange="searchDirectory()" aria-label="Filter by country">
+          <option value="">All Countries</option>
+          <option>China</option><option>United States</option><option>New Zealand</option>
+          <option>Chile</option><option>Poland</option><option>Italy</option>
+          <option>France</option><option>Iran</option><option>Australia</option>
+          <option>Turkey</option><option>Germany</option><option>South Africa</option>
+        </select>
+        <select class="form-control form-select" style="width:auto;padding:8px 14px;font-size:.85rem;" id="sortDir" onchange="searchDirectory()" aria-label="Sort directory">
+          <option>Sort: Top Rated</option>
+          <option>Sort: Most Reviews</option>
+          <option>Sort: Newest</option>
+          <option>Sort: Volume</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;" id="directoryGrid" role="list"></div>
+    <div class="pagination" style="margin-top:40px;">
+      <button class="page-btn" aria-label="Previous">←</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span style="padding:0 8px;color:var(--text-muted);">…</span>
+      <button class="page-btn">2,350</button>
+      <button class="page-btn" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section style="background:linear-gradient(135deg,var(--green-dark),var(--green));padding:60px 0;">
+  <div class="container text-center">
+    <h2 class="display-3 text-white" style="margin-bottom:14px;">List Your Business in the Directory</h2>
+    <p style="color:rgba(255,255,255,.8);font-size:1rem;max-width:500px;margin:0 auto 28px;">Get discovered by 10 million+ buyers, importers, and traders worldwide. Verification badge included.</p>
+    <a href="signup.html" class="btn btn-gold btn-lg">List Your Business Free →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const DIRECTORY_DATA = [
+  { flag:'🇨🇳', name:'Yantai Golden Orchards', type:'grower', country:'China', region:'Yantai, Shandong', volume:'45,000 MT/yr', varieties:['Fuji','Gala','Red Delicious'], rating:4.9, reviews:847, verified:true, badges:['GlobalGAP','ISO 9001','Export Certified'], desc:'One of China\'s largest apple growing cooperatives. 8,400 acres under cultivation. Export to 42 countries.' },
+  { flag:'🇺🇸', name:'Pacific Crest Apple Co.', type:'exporter', country:'United States', region:'Wenatchee, Washington', volume:'32,000 MT/yr', varieties:['Honeycrisp','Gala','Fuji','Cosmic Crisp'], rating:4.8, reviews:1204, verified:true, badges:['USDA Certified','GlobalGAP','Organic'], desc:'Pacific Northwest\'s premier apple packer and exporter. State-of-the-art CA storage and grading technology.' },
+  { flag:'🇳🇿', name:"Hawke's Bay Premium Exports", type:'exporter', country:'New Zealand', region:"Hawke's Bay, NZ", volume:'18,500 MT/yr', varieties:['Jazz','Envy','Gala','Braeburn'], rating:5.0, reviews:588, verified:true, badges:['Jazz Licensed','Envy Licensed','GlobalGAP'], desc:'New Zealand\'s #1 premium apple export company. Exclusive licensee for Jazz and Envy in Pacific markets.' },
+  { flag:'🇨🇱', name:'Maule Valley Fresh SA', type:'exporter', country:'Chile', region:'Maule Valley, Chile', volume:'28,000 MT/yr', varieties:['Gala','Pink Lady','Fuji','Braeburn'], rating:4.7, reviews:891, verified:true, badges:['GlobalGAP','Fair Trade','Rainforest Alliance'], desc:'Leading counter-season apple supplier from Chile\'s premium Maule Valley. Key supplier for EU and UK markets.' },
+  { flag:'🇵🇱', name:'PolFresh Export Sp.z.o.o', type:'exporter', country:'Poland', region:'Lublin Region, Poland', volume:'52,000 MT/yr', varieties:['Jonagold','Gala','Golden Delicious','Idared'], rating:4.6, reviews:723, verified:true, badges:['GlobalGAP','EU Organic','BRC'], desc:'Poland\'s largest apple export company. Supplies major European retailers. Extensive CA storage capacity.' },
+  { flag:'🇮🇹', name:'Trentino Apple Cooperative', type:'grower', country:'Italy', region:'Trentino-Alto Adige, Italy', volume:'24,000 MT/yr', varieties:['Golden Delicious','Fuji','Gala','Braeburn'], rating:4.8, reviews:445, verified:true, badges:['EU Organic','GlobalGAP','PDO Certified'], desc:'Consortium of 1,200 family orchards in the Italian Alps. PDO-certified Golden Delicious specialist.' },
+  { flag:'🇦🇺', name:'Murray River Organics', type:'grower', country:'Australia', region:'Murray River, Victoria', volume:'8,200 MT/yr', varieties:['Granny Smith','Pink Lady','Fuji','Gala'], rating:4.9, reviews:312, verified:true, badges:['Certified Organic','GlobalGAP','Rainforest Alliance'], desc:'Australia\'s leading certified organic apple grower. Export to premium supermarkets in 28 countries.' },
+  { flag:'🇩🇪', name:'FrischLogistik GmbH', type:'logistics', country:'Germany', region:'Hamburg & Frankfurt', volume:'Cold Storage: 80,000 MT', varieties:['All Varieties'], rating:4.7, reviews:234, verified:true, badges:['ISO 9001','HACCP','AWS Certified'], desc:'Specialist cold chain logistics for fresh produce. Cross-docking, customs clearance, and last-mile distribution across EU.' },
+];
+
+let dirFilter = 'all';
+let verifiedOnly = false;
+
+function renderDirectory(data) {
+  const g = document.getElementById('directoryGrid');
+  const c = document.getElementById('dirCount');
+  if (!g) return;
+  if (c) c.textContent = `Showing ${data.length} businesses${verifiedOnly?' (verified only)':''}`;
+  g.innerHTML = data.map(d => `
+    <div class="supplier-card" role="listitem" onclick="viewBusiness('${d.name}')" tabindex="0" aria-label="${d.name}">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;">
+        <div style="font-size:2.5rem;">${d.flag}</div>
+        ${d.verified ? '<span class="badge badge-success" style="align-self:flex-start;">✓ Verified</span>' : ''}
+      </div>
+      <div class="sc-name">${d.name}</div>
+      <div class="sc-country"><span>📍</span>${d.region}, ${d.country}</div>
+      <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px;font-style:italic;">${d.desc.substring(0,100)}…</div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="sc-stat-val">⭐${d.rating}</div><div class="sc-stat-key">Rating</div></div>
+        <div class="sc-stat"><div class="sc-stat-val">${d.reviews}</div><div class="sc-stat-key">Reviews</div></div>
+        <div class="sc-stat"><div class="sc-stat-val">${d.varieties.length}</div><div class="sc-stat-key">Varieties</div></div>
+      </div>
+      <div class="sc-badges" style="margin-bottom:12px;">${d.badges.slice(0,3).map(b => `<span class="sc-badge">✓ ${b}</span>`).join('')}</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-green btn-sm" style="flex:1;" onclick="event.stopPropagation();window._toast?.show('Sign in to contact ${d.name} directly.','info')">Contact</button>
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();window._toast?.show('RFQ sent to ${d.name}!','success')">+ RFQ</button>
+      </div>
+    </div>`).join('');
+}
+
+function searchDirectory() {
+  const q = document.getElementById('dirSearch')?.value.toLowerCase() || '';
+  const country = document.getElementById('countryFilter')?.value || '';
+  let filtered = DIRECTORY_DATA.filter(d => {
+    const matchCat = dirFilter === 'all' || d.type === dirFilter;
+    const matchSearch = !q || d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q) || d.region.toLowerCase().includes(q);
+    const matchCountry = !country || d.country === country;
+    const matchVerified = !verifiedOnly || d.verified;
+    return matchCat && matchSearch && matchCountry && matchVerified;
+  });
+  renderDirectory(filtered);
+}
+
+function setDirCat(cat, el) {
+  dirFilter = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  searchDirectory();
+}
+
+function toggleVerifiedFilter(btn) {
+  verifiedOnly = !verifiedOnly;
+  btn.classList.toggle('btn-primary', verifiedOnly);
+  btn.classList.toggle('btn-outline', !verifiedOnly);
+  searchDirectory();
+}
+
+function viewBusiness(name) {
+  window._toast?.show(`Viewing ${name}. Sign in to access full profile, contact details, and trade history.`, 'info');
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderDirectory(DIRECTORY_DATA); });
+</script>
+</body>
+</html>

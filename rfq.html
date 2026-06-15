@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Post RFQ — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+<nav class="navbar dark-nav" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html" class="nav-link">Varieties</a></li>
+      <li><a href="directory.html" class="nav-link">Directory</a></li>
+      <li><a href="rfq.html" class="nav-link active">Post RFQ</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn btn-glass btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="auth-root" style="grid-template-columns:1fr 1fr;">
+  <!-- Left Panel -->
+  <div class="auth-visual" style="background:linear-gradient(145deg,var(--green-dark) 0%,var(--green) 60%,var(--gold-dark) 100%);">
+    <div class="auth-visual-orb auth-visual-orb-1" style="background:radial-gradient(circle,rgba(45,139,78,.5) 0%,transparent 70%);"></div>
+    <div class="auth-visual-orb auth-visual-orb-2" style="background:radial-gradient(circle,rgba(212,175,55,.3) 0%,transparent 70%);"></div>
+    <a href="index.html" class="auth-visual-brand">
+      <div class="auth-visual-logo">🍎</div>
+      <div><div class="auth-visual-name">AppleHub <span>Global</span></div><div class="auth-visual-tagline">World's Apple Marketplace</div></div>
+    </a>
+    <div class="auth-visual-content">
+      <div class="auth-visual-eyebrow"><div class="auth-visual-eyebrow-line"></div><div class="auth-visual-eyebrow-text">Smart RFQ System</div></div>
+      <h1 class="auth-visual-title">Get <em>Competitive</em> Quotes in 24 Hours</h1>
+      <p class="auth-visual-desc">Post your requirement once. Our AI engine matches you to the best verified suppliers and collects quotes automatically.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px;">
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">🤖</span>
+          <div><div style="font-weight:700;color:#fff;font-size:.88rem;">AI Supplier Matching</div><div style="font-size:.75rem;color:rgba(255,255,255,.6);">Matched from 47,000+ verified suppliers</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">⚡</span>
+          <div><div style="font-weight:700;color:#fff;font-size:.88rem;">Quotes within 24 Hours</div><div style="font-size:.75rem;color:rgba(255,255,255,.6);">Average 8.4 quotes per RFQ request</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;">
+          <span style="font-size:1.3rem;">🔒</span>
+          <div><div style="font-weight:700;color:#fff;font-size:.88rem;">Free, No Obligation</div><div style="font-size:.75rem;color:rgba(255,255,255,.6);">Post RFQ free. Only pay when you buy.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-stats-row">
+      <div class="auth-stat-box"><div class="auth-stat-num">8.4</div><div class="auth-stat-key">Avg. Quotes</div></div>
+      <div class="auth-stat-box"><div class="auth-stat-num">24hr</div><div class="auth-stat-key">Response</div></div>
+      <div class="auth-stat-box"><div class="auth-stat-num">Free</div><div class="auth-stat-key">To Post</div></div>
+    </div>
+  </div>
+
+  <!-- Right Form -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box" style="max-width:560px;">
+      <div class="auth-form-header">
+        <span class="badge badge-green mb-12">📋 Post RFQ — Free</span>
+        <h2>What Do You Need?</h2>
+        <p>Tell us your requirements and we'll find the best verified suppliers for you.</p>
+      </div>
+      <form id="rfqForm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Apple Variety <span class="req">*</span></label>
+          <select class="form-control form-select" name="variety" data-validate="required" data-label="Variety" required>
+            <option value="">Select variety…</option>
+            <option>Fuji</option><option>Gala</option><option>Granny Smith</option>
+            <option>Honeycrisp</option><option>Pink Lady</option><option>Red Delicious</option>
+            <option>Golden Delicious</option><option>Cosmic Crisp</option><option>Jazz</option>
+            <option>Envy</option><option>Ambrosia</option><option>Braeburn</option>
+            <option>Empire</option><option>McIntosh</option><option>Mixed / Multiple</option><option>Other</option>
+          </select>
+        </div>
+        <div class="grid-2" style="gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Quantity (MT) <span class="req">*</span></label>
+            <input type="number" name="quantity" class="form-control" placeholder="e.g. 500" data-validate="required" data-label="Quantity" min="0.1" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Grade / Quality</label>
+            <select class="form-control form-select" name="grade">
+              <option>Class I — Premium</option>
+              <option>Class II — Standard</option>
+              <option>Processing Grade</option>
+              <option>Juice Grade</option>
+              <option>Any — Best Available</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Destination Country/Port <span class="req">*</span></label>
+          <input type="text" name="destination" class="form-control" placeholder="e.g. Dubai, UAE / Port Klang, Malaysia" data-validate="required" data-label="Destination" required/>
+        </div>
+        <div class="grid-2" style="gap:16px;">
+          <div class="form-group">
+            <label class="form-label">Delivery Deadline</label>
+            <input type="date" name="deadline" class="form-control"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trade Type</label>
+            <select class="form-control form-select" name="tradeType">
+              <option>B2B</option><option>B2C</option><option>B2G</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Certifications Required</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;" role="group">
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="GlobalGAP"/> GlobalGAP</label>
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="Organic"/> Organic</label>
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="USDA"/> USDA</label>
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="Fair Trade"/> Fair Trade</label>
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="Halal"/> Halal</label>
+            <label class="check-label" style="flex:0 0 auto;"><input type="checkbox" name="cert" value="Kosher"/> Kosher</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Email <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">✉</span>
+            <input type="email" name="email" class="form-control" placeholder="your@company.com" data-validate="required|email" data-label="Email" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company Name</label>
+          <input type="text" name="company" class="form-control" placeholder="Your company name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <textarea name="notes" class="form-control" rows="3" placeholder="Packaging preferences, payment terms, origin preferences, etc."></textarea>
+        </div>
+        <div id="rfqSuccess" class="alert alert-success" style="display:none;" role="status">
+          ✅ <strong>RFQ submitted successfully!</strong> Our AI is now matching you with verified suppliers. You'll receive quotes within 24 hours.
+        </div>
+        <button type="submit" class="btn btn-green w-full btn-lg" id="rfqSubmitBtn">
+          🚀 Submit RFQ to 47,000+ Suppliers
+        </button>
+        <p style="text-align:center;font-size:.78rem;color:var(--text-muted);margin-top:10px;">Free to post · No obligation · 24hr quote response</p>
+      </form>
+      <div class="auth-footer">Need an account to track quotes? <a href="signup.html">Create one free →</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('rfqForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+    const btn = document.getElementById('rfqSubmitBtn');
+    btn.textContent = 'Submitting RFQ…';
+    btn.classList.add('btn-loading');
+    btn.disabled = true;
+    // Simulate API call
+    await new Promise(r => setTimeout(r, 1500));
+    document.getElementById('rfqSuccess').style.display = 'flex';
+    btn.textContent = '✓ RFQ Submitted';
+    btn.classList.remove('btn-loading');
+    btn.classList.replace('btn-green','btn-ghost');
+    window._toast?.show('RFQ submitted! Matching suppliers now. Check your email in 24 hours.', 'success', 5000);
+  });
+});
+</script>
+</body>
+</html>

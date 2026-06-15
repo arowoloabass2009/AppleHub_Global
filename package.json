@@ -1,0 +1,30 @@
+{
+  "name": "applehub-global",
+  "version": "1.0.0",
+  "description": "AppleHub Global — Connecting the World's Apple Industry. Enterprise B2B apple trade marketplace.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "browser-sync start --config bs-config.json",
+    "build:ts": "tsc",
+    "watch:ts": "tsc --watch",
+    "build": "npm run build:ts",
+    "start": "npm run dev"
+  },
+  "keywords": [
+    "apple",
+    "trade",
+    "marketplace",
+    "B2B",
+    "agriculture",
+    "export",
+    "import",
+    "food-tech"
+  ],
+  "author": "AppleHub Global Ltd.",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "typescript": "^5.9.3"
+  }
+}

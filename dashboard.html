@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Trade Dashboard — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body class="dash-root">
+
+<!-- ════════ SIDEBAR ════════════════════════════════════════ -->
+<aside class="dash-sidebar" id="sidebar" role="navigation" aria-label="Dashboard navigation">
+
+  <div class="dash-sidebar-brand">
+    <div class="dash-brand-inner">
+      <div class="dash-brand-logo" aria-hidden="true">🍎</div>
+      <div>
+        <div class="dash-brand-name">AppleHub <span>Global</span></div>
+        <div class="dash-brand-tagline">World's Apple Marketplace</div>
+      </div>
+    </div>
+    <div class="dash-user-mini">
+      <div class="dash-user-avatar" id="userAvatar" aria-hidden="true">A</div>
+      <div>
+        <div class="dash-user-name" id="userName">Loading…</div>
+        <div class="dash-user-role" id="userRole">Buyer</div>
+      </div>
+      <div class="dash-user-online" aria-label="Online" title="Online"></div>
+    </div>
+  </div>
+
+  <nav class="dash-nav" role="list">
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Overview</div>
+      <div class="dash-nav-item active" onclick="showPanel('overview')" role="listitem" tabindex="0" aria-label="Dashboard overview">
+        <span class="dash-nav-icon" aria-hidden="true">📊</span><span class="dash-nav-label">Dashboard</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('intelligence')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">📈</span><span class="dash-nav-label">Market Intelligence</span>
+        <span class="dash-nav-badge">Live</span>
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Trading</div>
+      <div class="dash-nav-item" onclick="showPanel('marketplace')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">🍎</span><span class="dash-nav-label">Marketplace</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('rfq')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">📋</span><span class="dash-nav-label">RFQ Centre</span>
+        <span class="dash-nav-badge" id="rfqBadge">3</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('orders')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">📦</span><span class="dash-nav-label">My Orders</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('messages')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">💬</span><span class="dash-nav-label">Messages</span>
+        <span class="dash-nav-badge">5</span>
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Operations</div>
+      <div class="dash-nav-item" onclick="showPanel('logistics')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">🚢</span><span class="dash-nav-label">Logistics & Shipping</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('documents')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">📄</span><span class="dash-nav-label">Trade Documents</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('payments')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">💳</span><span class="dash-nav-label">Payments & Escrow</span>
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">My Business</div>
+      <div class="dash-nav-item" onclick="showPanel('listings')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">🌿</span><span class="dash-nav-label">My Listings</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('analytics')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">🔬</span><span class="dash-nav-label">Analytics</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('directory')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">📂</span><span class="dash-nav-label">Business Directory</span>
+      </div>
+    </div>
+
+    <div class="dash-nav-section">
+      <div class="dash-nav-heading">Account</div>
+      <div class="dash-nav-item" onclick="showPanel('profile')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">👤</span><span class="dash-nav-label">Profile & KYC</span>
+      </div>
+      <div class="dash-nav-item" onclick="showPanel('settings')" role="listitem" tabindex="0">
+        <span class="dash-nav-icon" aria-hidden="true">⚙</span><span class="dash-nav-label">Settings</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dash-sidebar-footer">
+    <div class="dash-theme-toggle">
+      <span class="dash-theme-label">🌙 Dark Mode</span>
+      <button class="toggle-sw" onclick="ThemeManager.toggle()" aria-label="Toggle dark mode"></button>
+    </div>
+    <button class="dash-signout-btn" onclick="SupabaseAuth.signOut()" aria-label="Sign out">
+      <span aria-hidden="true">⏻</span> Sign Out
+    </button>
+  </div>
+</aside>
+
+<!-- ════════ MAIN CONTENT ═══════════════════════════════════ -->
+<div class="dash-main" role="main">
+
+  <!-- Topbar -->
+  <header class="dash-topbar">
+    <div class="dash-topbar-left">
+      <h1 id="topbarTitle">Trade Dashboard</h1>
+      <p id="topbarSub">Welcome back — your global apple trade overview</p>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="dash-search" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="text" placeholder="Search listings, orders, suppliers…" id="dashSearch" aria-label="Search dashboard"/>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open');" aria-label="Toggle sidebar" style="display:none;" id="sidebarToggle">☰</button>
+      <button class="btn btn-primary btn-sm" onclick="showPanel('rfq')">+ Post RFQ</button>
+    </div>
+  </header>
+
+  <div class="dash-content">
+
+    <!-- ══ OVERVIEW PANEL ══════════════════════════════════ -->
+    <div id="panel-overview" class="dash-panel active" role="region" aria-label="Overview">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div><div class="kpi-val">$<span data-counter="284500">0</span></div><div class="kpi-label">Trade Value (YTD)</div></div>
+            <div class="kpi-icon gold" aria-hidden="true">💰</div>
+          </div>
+          <div class="kpi-change up">↑ 28% vs last year</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div><div class="kpi-val"><span data-counter="7">0</span></div><div class="kpi-label">Active Orders</div></div>
+            <div class="kpi-icon red" aria-hidden="true">📦</div>
+          </div>
+          <div class="kpi-change up">↑ 2 new this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div><div class="kpi-val"><span data-counter="3">0</span></div><div class="kpi-label">Open RFQs</div></div>
+            <div class="kpi-icon green" aria-hidden="true">📋</div>
+          </div>
+          <div class="kpi-change up">↑ 14 quotes received</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div><div class="kpi-val"><span data-counter="23">0</span></div><div class="kpi-label">Verified Suppliers</div></div>
+            <div class="kpi-icon blue" aria-hidden="true">🌍</div>
+          </div>
+          <div class="kpi-change up">↑ Across 8 countries</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="gap:24px;margin-bottom:24px;">
+        <!-- Recent Orders -->
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="font-size:1rem;font-weight:800;">📦 Recent Orders</h3>
+            <span class="badge badge-red">7 Active</span>
+          </div>
+          <div>
+            <div class="order-row">
+              <div class="order-icon green" aria-hidden="true">🍎</div>
+              <div style="flex:1;">
+                <div class="order-title">Fuji Apple — 50 MT</div>
+                <div class="order-meta">AHG-2BX9K · Yantai Golden Orchards · In Transit 🇨🇳→🇦🇪</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="order-price">$44,000</div>
+                <span class="badge badge-warning" style="font-size:.65rem;">In Transit</span>
+              </div>
+            </div>
+            <div class="order-row">
+              <div class="order-icon red" aria-hidden="true">🍏</div>
+              <div style="flex:1;">
+                <div class="order-title">Organic Granny Smith — 12 MT</div>
+                <div class="order-meta">AHG-4RZQ1 · Murray River Organics · Processing</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="order-price">$19,800</div>
+                <span class="badge badge-blue" style="font-size:.65rem;">Processing</span>
+              </div>
+            </div>
+            <div class="order-row">
+              <div class="order-icon gold" aria-hidden="true">🍎</div>
+              <div style="flex:1;">
+                <div class="order-title">Honeycrisp Premium — 3 MT</div>
+                <div class="order-meta">AHG-7YMN3 · Pacific Crest · Delivered ✓</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="order-price">$9,600</div>
+                <span class="badge badge-success" style="font-size:.65rem;">Delivered ✓</span>
+              </div>
+            </div>
+            <div style="padding:12px 24px;text-align:center;">
+              <button class="btn btn-ghost btn-sm" onclick="showPanel('orders')" style="color:var(--apple-red);">View All Orders →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Market Prices -->
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+            <h3 style="font-size:1rem;font-weight:800;">📊 Live Apple Prices</h3>
+            <span class="badge badge-live">● LIVE</span>
+          </div>
+          <div>
+            <div class="price-ticker-row" style="padding:12px 24px;">
+              <span class="pticker-flag" aria-hidden="true">🇺🇸</span>
+              <div class="pticker-info"><div class="pticker-name">Fuji — Washington</div><div class="pticker-variety">FOB Seattle</div></div>
+              <div><div class="pticker-price">$1.24/kg</div><div class="pticker-change up">▲ 1.8%</div></div>
+            </div>
+            <div class="price-ticker-row" style="padding:12px 24px;">
+              <span class="pticker-flag" aria-hidden="true">🇨🇳</span>
+              <div class="pticker-info"><div class="pticker-name">Fuji — Yantai</div><div class="pticker-variety">FOB Qingdao</div></div>
+              <div><div class="pticker-price">$0.88/kg</div><div class="pticker-change down">▼ 0.5%</div></div>
+            </div>
+            <div class="price-ticker-row" style="padding:12px 24px;">
+              <span class="pticker-flag" aria-hidden="true">🇳🇿</span>
+              <div class="pticker-info"><div class="pticker-name">Jazz — Hawke's Bay</div><div class="pticker-variety">FOB Auckland</div></div>
+              <div><div class="pticker-price">$1.95/kg</div><div class="pticker-change up">▲ 0.9%</div></div>
+            </div>
+            <div class="price-ticker-row" style="padding:12px 24px;">
+              <span class="pticker-flag" aria-hidden="true">🇨🇱</span>
+              <div class="pticker-info"><div class="pticker-name">Gala — Maule</div><div class="pticker-variety">FOB Valparaíso</div></div>
+              <div><div class="pticker-price">$1.05/kg</div><div class="pticker-change down">▼ 1.2%</div></div>
+            </div>
+            <div style="padding:12px 24px;text-align:center;">
+              <button class="btn btn-ghost btn-sm" onclick="showPanel('intelligence')" style="color:var(--green);">Full Price Dashboard →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trade Volume Chart -->
+      <div class="card" style="margin-bottom:24px;">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <h3 style="font-size:1rem;font-weight:800;">📈 Trade Volume by Variety</h3>
+          <span class="badge badge-green">This Quarter</span>
+        </div>
+        <div style="padding:24px;">
+          <div class="chart-bar-wrap">
+            <div class="chart-row"><span class="chart-label">Fuji</span><div class="chart-track"><div class="chart-fill red" style="width:85%;"></div></div><span class="chart-val">$142K</span></div>
+            <div class="chart-row"><span class="chart-label">Gala</span><div class="chart-track"><div class="chart-fill green" style="width:68%;"></div></div><span class="chart-val">$89K</span></div>
+            <div class="chart-row"><span class="chart-label">Granny Smith</span><div class="chart-track"><div class="chart-fill gold" style="width:45%;"></div></div><span class="chart-val">$54K</span></div>
+            <div class="chart-row"><span class="chart-label">Honeycrisp</span><div class="chart-track"><div class="chart-fill blue" style="width:28%;"></div></div><span class="chart-val">$29K</span></div>
+            <div class="chart-row"><span class="chart-label">Pink Lady</span><div class="chart-track"><div class="chart-fill red" style="width:22%;"></div></div><span class="chart-val">$22K</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);">
+          <h3 style="font-size:1rem;font-weight:800;">⚡ Recent Activity</h3>
+        </div>
+        <div style="padding:0 24px;" class="activity-feed">
+          <div class="activity-item">
+            <div class="activity-dot green" aria-hidden="true">📦</div>
+            <div><div class="activity-text"><strong>Order shipped</strong> — 50 MT Fuji from Yantai Golden Orchards departed Qingdao port</div><div class="activity-time">2 hours ago · ETA Dubai: Jun 28</div></div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot red" aria-hidden="true">💬</div>
+            <div><div class="activity-text"><strong>New quote received</strong> — Pacific Crest Apple Co. responded to your Honeycrisp RFQ</div><div class="activity-time">4 hours ago</div></div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot gold" aria-hidden="true">📋</div>
+            <div><div class="activity-text"><strong>RFQ awarded</strong> — Your Gala apple RFQ AHG-RFQ-2024 was awarded to Maule Valley Fresh</div><div class="activity-time">Yesterday at 3:42pm</div></div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot blue" aria-hidden="true">✓</div>
+            <div><div class="activity-text"><strong>KYC verified</strong> — Your business identity and trade documents have been verified by our team</div><div class="activity-time">2 days ago</div></div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot green" aria-hidden="true">💰</div>
+            <div><div class="activity-text"><strong>Escrow released</strong> — $19,800 payment for Organic Granny Smith order confirmed delivered</div><div class="activity-time">3 days ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RFQ PANEL ════════════════════════════════════════ -->
+    <div id="panel-rfq" class="dash-panel" role="region" aria-label="RFQ Centre">
+      <div class="dash-panel-head">
+        <div>
+          <div class="dash-panel-title">📋 RFQ Centre</div>
+          <div class="dash-panel-sub">Post procurement requirements and receive quotes from verified global suppliers.</div>
+        </div>
+        <button class="btn btn-primary" onclick="showRFQForm()">+ Post New RFQ</button>
+      </div>
+
+      <!-- RFQ Form -->
+      <div class="card" style="margin-bottom:24px;" id="rfqFormCard">
+        <div style="padding:20px 24px;border-bottom:1px solid var(--border);">
+          <h3 style="font-size:1rem;font-weight:800;">Submit Procurement Request</h3>
+        </div>
+        <div class="card-body">
+          <div class="grid-2" style="gap:20px;">
+            <div class="form-group">
+              <label class="form-label">Apple Variety <span class="req">*</span></label>
+              <select class="form-control form-select" id="rfqVariety">
+                <option>Fuji</option><option>Gala</option><option>Granny Smith</option>
+                <option>Honeycrisp</option><option>Pink Lady</option><option>Red Delicious</option>
+                <option>Golden Delicious</option><option>Cosmic Crisp</option><option>Jazz</option>
+                <option>Envy</option><option>Ambrosia</option><option>Braeburn</option>
+                <option>Empire</option><option>McIntosh</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Quantity (MT) <span class="req">*</span></label>
+              <input type="number" class="form-control" id="rfqQty" placeholder="e.g. 500"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destination Port/Country <span class="req">*</span></label>
+              <input type="text" class="form-control" id="rfqDest" placeholder="e.g. Dubai, UAE / Port Klang, Malaysia"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Delivery Deadline</label>
+              <input type="date" class="form-control" id="rfqDeadline"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Grade / Quality Requirements</label>
+              <select class="form-control form-select" id="rfqGrade">
+                <option>Class I — Premium</option>
+                <option>Class II — Standard</option>
+                <option>Processing Grade</option>
+                <option>Juice Grade</option>
+                <option>Organic Certified</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trade Type</label>
+              <select class="form-control form-select" id="rfqTradeType">
+                <option>B2B</option><option>B2C</option><option>B2G</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Additional Requirements</label>
+            <textarea class="form-control" rows="3" id="rfqNotes" placeholder="Certifications needed, packaging preferences, payment terms, etc."></textarea>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <button class="btn btn-primary btn-lg" onclick="submitRFQ()">🚀 Submit RFQ to 47,000+ Suppliers</button>
+            <p style="font-size:.8rem;color:var(--text-muted);">Free · No obligation · Quotes within 24 hours</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- My RFQs -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);">
+          <h3 style="font-size:1rem;font-weight:800;">My Active RFQs</h3>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>RFQ Ref</th><th>Variety</th><th>Qty (MT)</th><th>Destination</th><th>Quotes</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AHG-RFQ-7821</strong></td>
+                <td>🍎 Fuji</td>
+                <td>500</td>
+                <td>🇦🇪 Dubai, UAE</td>
+                <td><strong style="color:var(--green);">14</strong> quotes</td>
+                <td><span class="badge badge-green">Open</span></td>
+                <td><button class="btn btn-outline btn-xs" onclick="window._toast?.show('Loading quotes comparison…','info')">View Quotes</button></td>
+              </tr>
+              <tr>
+                <td><strong>AHG-RFQ-7820</strong></td>
+                <td>🍏 Granny Smith</td>
+                <td>120</td>
+                <td>🇸🇬 Singapore</td>
+                <td><strong style="color:var(--green);">8</strong> quotes</td>
+                <td><span class="badge badge-green">Open</span></td>
+                <td><button class="btn btn-outline btn-xs" onclick="window._toast?.show('Loading quotes comparison…','info')">View Quotes</button></td>
+              </tr>
+              <tr>
+                <td><strong>AHG-RFQ-7815</strong></td>
+                <td>🍎 Pink Lady</td>
+                <td>50</td>
+                <td>🇯🇵 Tokyo, Japan</td>
+                <td><strong style="color:var(--apple-red);">2</strong> quotes</td>
+                <td><span class="badge badge-warning">Closing</span></td>
+                <td><button class="btn btn-primary btn-xs" onclick="window._toast?.show('Awarding RFQ…','success')">Award RFQ</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ORDERS PANEL ═════════════════════════════════════ -->
+    <div id="panel-orders" class="dash-panel" role="region" aria-label="My Orders">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-title">📦 My Orders</div></div>
+        <a href="marketplace.html" class="btn btn-green">Browse Marketplace</a>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Order Ref</th><th>Product</th><th>Supplier</th><th>Qty</th><th>Value</th><th>Status</th><th>Tracking</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AHG-2BX9K</strong></td><td>🍎 Fuji — Grade A</td><td>🇨🇳 Yantai Golden Orchards</td><td>50 MT</td><td><strong>$44,000</strong></td><td><span class="badge badge-warning">In Transit</span></td><td><button class="btn btn-outline btn-xs" onclick="window._toast?.show('ETA Dubai: Jun 28, 2026. Vessel: CSCL Pacific. Position: 22.3°N 58.1°E','info',6000)">Track</button></td></tr>
+              <tr><td><strong>AHG-4RZQ1</strong></td><td>🍏 Organic Granny Smith</td><td>🇦🇺 Murray River Organics</td><td>12 MT</td><td><strong>$19,800</strong></td><td><span class="badge badge-blue">Processing</span></td><td><button class="btn btn-outline btn-xs" onclick="window._toast?.show('Order is being processed for shipment at Melbourne port','info')">Track</button></td></tr>
+              <tr><td><strong>AHG-7YMN3</strong></td><td>🍎 Honeycrisp Premium</td><td>🇺🇸 Pacific Crest Apple Co.</td><td>3 MT</td><td><strong>$9,600</strong></td><td><span class="badge badge-success">Delivered ✓</span></td><td><button class="btn btn-outline btn-xs" onclick="window._toast?.show('Delivered Jun 8, 2026. Signed by: Ahmed Al-Rashidi','success')">Receipt</button></td></tr>
+              <tr><td><strong>AHG-1KCP8</strong></td><td>🍎 Pink Lady — Class I</td><td>🇦🇺 Tasmanian Orchards</td><td>8 MT</td><td><strong>$16,800</strong></td><td><span class="badge badge-red">Pending Payment</span></td><td><button class="btn btn-primary btn-xs" onclick="window._toast?.show('Redirecting to escrow payment…','info')">Pay Now</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LOGISTICS PANEL ═════════════════════════════════ -->
+    <div id="panel-logistics" class="dash-panel" role="region" aria-label="Logistics">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-title">🚢 Logistics & Cold Chain</div><div class="dash-panel-sub">Track shipments, book freight, manage cold storage</div></div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:24px;">
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">3</div><div class="kpi-label">Active Shipments</div></div><div class="kpi-icon red">🚢</div></div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">148 MT</div><div class="kpi-label">In Transit</div></div><div class="kpi-icon green">📦</div></div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">0°C</div><div class="kpi-label">Avg. Cold Chain Temp</div></div><div class="kpi-icon blue">❄️</div></div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">$1,240</div><div class="kpi-label">Estimated Freight Cost</div></div><div class="kpi-icon gold">💰</div></div></div>
+      </div>
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);"><h3 style="font-size:1rem;font-weight:800;">📍 Shipment Tracker</h3></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div style="background:var(--bg-alt);border-radius:var(--radius);padding:20px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <div><strong>AHG-2BX9K</strong> · 50 MT Fuji 🍎</div>
+                <span class="badge badge-warning">In Transit</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div style="text-align:center;"><div style="font-size:1.5rem;">🇨🇳</div><div style="font-size:.75rem;font-weight:700;margin-top:4px;">Qingdao</div></div>
+                <div style="flex:1;height:3px;background:var(--border);border-radius:3px;position:relative;"><div style="position:absolute;left:0;top:0;height:100%;width:60%;background:var(--apple-red);border-radius:3px;"></div><div style="position:absolute;left:60%;top:-6px;width:14px;height:14px;background:var(--gold);border-radius:50%;border:2px solid var(--surface);animation:pulse-dot 1.5s infinite;"></div></div>
+                <div style="text-align:center;"><div style="font-size:1.5rem;">🇦🇪</div><div style="font-size:.75rem;font-weight:700;margin-top:4px;">Dubai</div></div>
+              </div>
+              <div style="display:flex;gap:24px;margin-top:14px;">
+                <div style="font-size:.8rem;color:var(--text-muted);">🌡 Temp: <strong style="color:var(--info);">1.2°C</strong></div>
+                <div style="font-size:.8rem;color:var(--text-muted);">⏱ ETA: <strong>Jun 28, 2026</strong></div>
+                <div style="font-size:.8rem;color:var(--text-muted);">🚢 Vessel: <strong>CSCL Pacific</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ INTELLIGENCE PANEL ══════════════════════════════ -->
+    <div id="panel-intelligence" class="dash-panel" role="region" aria-label="Market Intelligence">
+      <div class="dash-panel-head">
+        <div><div class="dash-panel-title">📊 Market Intelligence Centre</div></div>
+        <a href="intelligence.html" class="btn btn-outline btn-sm">Full Dashboard →</a>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:24px;">
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">$0.88</div><div class="kpi-label">Fuji China Spot Price</div></div><div class="kpi-icon red">📈</div></div><div class="kpi-change up">↑ 3.2% this week</div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">+34%</div><div class="kpi-label">Global Trade Volume YoY</div></div><div class="kpi-icon green">🌍</div></div><div class="kpi-change up">Record high 2026</div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">87%</div><div class="kpi-label">AI Forecast Accuracy</div></div><div class="kpi-icon gold">🤖</div></div><div class="kpi-change up">↑ 6-month rolling avg</div></div>
+        <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">50+</div><div class="kpi-label">Markets Tracked</div></div><div class="kpi-icon blue">📡</div></div><div class="kpi-change up">Real-time updates</div></div>
+      </div>
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);"><h3 style="font-size:1rem;font-weight:800;">🌍 Global Apple Price Index</h3></div>
+        <div style="padding:0;">
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇺🇸</span><div class="pticker-info"><div class="pticker-name">Washington Fuji</div><div class="pticker-variety">Grade A · FOB Seattle</div></div><div><div class="pticker-price">$1.24/kg</div><div class="pticker-change up">▲ 1.8%</div></div></div>
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇨🇳</span><div class="pticker-info"><div class="pticker-name">Yantai Fuji</div><div class="pticker-variety">Standard · FOB Qingdao</div></div><div><div class="pticker-price">$0.88/kg</div><div class="pticker-change down">▼ 0.5%</div></div></div>
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇳🇿</span><div class="pticker-info"><div class="pticker-name">Jazz — Hawke's Bay</div><div class="pticker-variety">FOB Auckland</div></div><div><div class="pticker-price">$1.95/kg</div><div class="pticker-change up">▲ 0.9%</div></div></div>
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇵🇱</span><div class="pticker-info"><div class="pticker-name">Jonagold — Poland</div><div class="pticker-variety">EU Export · Warsaw</div></div><div><div class="pticker-price">$0.62/kg</div><div class="pticker-change up">▲ 0.4%</div></div></div>
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇨🇱</span><div class="pticker-info"><div class="pticker-name">Gala — Maule Valley</div><div class="pticker-variety">FOB Valparaíso</div></div><div><div class="pticker-price">$1.05/kg</div><div class="pticker-change down">▼ 1.2%</div></div></div>
+          <div class="price-ticker-row" style="padding:14px 24px;"><span class="pticker-flag">🇦🇺</span><div class="pticker-info"><div class="pticker-name">Pink Lady — Tasmania</div><div class="pticker-variety">Licensed · FOB Melbourne</div></div><div><div class="pticker-price">$2.10/kg</div><div class="pticker-change up">▲ 2.1%</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROFILE PANEL ════════════════════════════════════ -->
+    <div id="panel-profile" class="dash-panel" role="region" aria-label="Profile and KYC">
+      <div class="dash-panel-head"><div><div class="dash-panel-title">👤 Profile & KYC Verification</div></div><button class="btn btn-outline btn-sm" onclick="window._toast?.show('Profile editing coming soon.','info')">Edit Profile</button></div>
+      <div class="grid-2" style="gap:24px;">
+        <div class="card">
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:24px;">
+              <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--apple-red),var(--gold));display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;color:#fff;font-family:var(--font-display);" id="profileAvatar">A</div>
+              <div>
+                <div style="font-size:1.2rem;font-weight:800;" id="profileName">Loading…</div>
+                <div style="font-size:.85rem;color:var(--text-muted);" id="profileRole">Buyer</div>
+                <span class="badge badge-green mt-4">✓ Verified Member</span>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:14px;">
+              <div class="form-group" style="margin-bottom:0;"><label class="form-label">Email</label><div class="form-control" style="background:var(--bg);" id="profileEmail">—</div></div>
+              <div class="form-group" style="margin-bottom:0;"><label class="form-label">Country</label><div class="form-control" style="background:var(--bg);" id="profileCountry">—</div></div>
+              <div class="form-group" style="margin-bottom:0;"><label class="form-label">Company</label><div class="form-control" style="background:var(--bg);" id="profileCompany">—</div></div>
+              <div class="form-group" style="margin-bottom:0;"><label class="form-label">Role</label><div class="form-control" style="background:var(--bg);" id="profileRoleField">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="padding:18px 24px;border-bottom:1px solid var(--border);"><h3 style="font-size:1rem;font-weight:800;">🛡 KYC Verification Status</h3></div>
+          <div class="card-body">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:.9rem;font-weight:600;">Business Identity</span><span class="badge badge-success">✓ Verified</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:.9rem;font-weight:600;">Trade License</span><span class="badge badge-success">✓ Verified</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:.9rem;font-weight:600;">Bank Account</span><span class="badge badge-warning">⏳ Pending</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;"><span style="font-size:.9rem;font-weight:600;">Export Certificate</span><span class="badge badge-gray">Not Submitted</span></div>
+            </div>
+            <div class="alert alert-gold mt-16">
+              🏆 <strong>Verified Badge</strong> unlocks priority placement in search results and AI matching.
+            </div>
+            <button class="btn btn-green w-full mt-8" onclick="window._toast?.show('KYC document upload coming soon.','info')">Upload Documents →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SETTINGS PANEL ══════════════════════════════════ -->
+    <div id="panel-settings" class="dash-panel" role="region" aria-label="Settings">
+      <div class="dash-panel-head"><div><div class="dash-panel-title">⚙ Account Settings</div></div></div>
+      <div class="card" style="max-width:600px;">
+        <div class="card-body">
+          <div class="form-group"><label class="form-label">Display Name</label><input type="text" class="form-control" id="settingsName" placeholder="Your name"/></div>
+          <div class="form-group"><label class="form-label">Default Currency</label><select class="form-control form-select"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — British Pound</option><option>CNY — Chinese Yuan</option><option>AUD — Australian Dollar</option></select></div>
+          <div class="form-group"><label class="form-label">Notification Preferences</label>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+              <label class="check-label"><input type="checkbox" checked/> New RFQ quotes via email</label>
+              <label class="check-label"><input type="checkbox" checked/> Order status updates</label>
+              <label class="check-label"><input type="checkbox" checked/> Price alerts (set thresholds)</label>
+              <label class="check-label"><input type="checkbox" checked/> New messages</label>
+              <label class="check-label"><input type="checkbox"/> Weekly market intelligence report</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:8px;">
+            <button class="btn btn-primary" onclick="window._toast?.show('Settings saved!','success')">Save Settings</button>
+            <button class="btn btn-ghost" style="color:var(--danger);" onclick="SupabaseAuth.signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generic panels -->
+    <div id="panel-marketplace" class="dash-panel"><div class="card card-body"><div class="alert alert-red">🍎 Marketplace is available on the main marketplace page.</div><a href="marketplace.html" class="btn btn-primary mt-12">Open Marketplace →</a></div></div>
+    <div id="panel-messages" class="dash-panel"><div class="card card-body"><div class="alert alert-info">💬 You have <strong>5 unread messages</strong> from suppliers.</div><button class="btn btn-primary mt-12" onclick="window._toast?.show('Messaging centre launching soon.','info')">Open Messages →</button></div></div>
+    <div id="panel-documents" class="dash-panel"><div class="card card-body"><div class="alert alert-gold">📄 Access export certificates, phytosanitary documents, and customs forms in the Trade Centre.</div><a href="trade.html" class="btn btn-primary mt-12">Open Trade Centre →</a></div></div>
+    <div id="panel-payments" class="dash-panel"><div class="card card-body"><div class="alert alert-gold">💳 Escrow balance, payment history, and multi-currency wallet.</div><button class="btn btn-primary mt-12" onclick="window._toast?.show('Payments portal launching soon.','info')">Open Payments →</button></div></div>
+    <div id="panel-listings" class="dash-panel"><div class="card card-body"><div class="alert alert-green">🌿 Manage your active apple listings.</div><button class="btn btn-primary mt-12" onclick="window._toast?.show('Listings manager launching soon.','info')">Manage Listings →</button></div></div>
+    <div id="panel-analytics" class="dash-panel"><div class="card card-body"><div class="alert alert-blue">📊 Advanced trade analytics and business intelligence.</div><a href="intelligence.html" class="btn btn-primary mt-12">Market Intelligence →</a></div></div>
+    <div id="panel-directory" class="dash-panel"><div class="card card-body"><div class="alert alert-info">📂 Search the global apple business directory.</div><a href="directory.html" class="btn btn-primary mt-12">Open Directory →</a></div></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const PANELS = ['overview','rfq','orders','logistics','intelligence','profile','settings','marketplace','messages','documents','payments','listings','analytics','directory'];
+const PANEL_TITLES = {
+  overview:'Trade Dashboard', rfq:'RFQ Centre', orders:'My Orders', logistics:'Logistics & Cold Chain',
+  intelligence:'Market Intelligence', profile:'Profile & KYC', settings:'Settings',
+  marketplace:'Marketplace', messages:'Messages', documents:'Trade Documents',
+  payments:'Payments & Escrow', listings:'My Listings', analytics:'Analytics', directory:'Business Directory'
+};
+
+function showPanel(id) {
+  PANELS.forEach(p => {
+    const el = document.getElementById(`panel-${p}`);
+    if (el) el.classList.toggle('active', p === id);
+  });
+  document.querySelectorAll('.dash-nav-item').forEach(item => {
+    item.classList.toggle('active', item.getAttribute('onclick')?.includes(id));
+  });
+  document.getElementById('topbarTitle').textContent = PANEL_TITLES[id] || id;
+  if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
+}
+
+function submitRFQ() {
+  const variety  = document.getElementById('rfqVariety')?.value;
+  const qty      = document.getElementById('rfqQty')?.value;
+  const dest     = document.getElementById('rfqDest')?.value;
+  if (!qty || !dest) { window._toast?.show('Please fill in quantity and destination.', 'warning'); return; }
+  window._toast?.show(`✅ RFQ submitted: ${qty} MT of ${variety} to ${dest}. Matching suppliers now…`, 'success', 4000);
+  RFQService.submit({ variety, quantity: qty, unit: 'MT', destination: dest, deadline: document.getElementById('rfqDeadline')?.value, notes: document.getElementById('rfqNotes')?.value, tradeType: document.getElementById('rfqTradeType')?.value }).catch(() => {});
+}
+
+function showRFQForm() {
+  document.getElementById('rfqFormCard')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Auth check
+  try { await SupabaseAuth.requireAuth('login.html'); } catch {}
+
+  // Show sidebar toggle on mobile
+  if (window.innerWidth < 900) {
+    document.getElementById('sidebarToggle').style.display = 'flex';
+  }
+
+  // Load profile
+  try {
+    const profile = await SupabaseAuth.getProfile();
+    if (profile) {
+      const name = `${profile.first_name || ''} ${profile.last_name || ''}`.trim() || profile.email;
+      const initials = (profile.first_name?.[0] || '') + (profile.last_name?.[0] || '') || profile.email[0].toUpperCase();
+      ['userAvatar','profileAvatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = initials; });
+      const nameEl = document.getElementById('userName');   if (nameEl) nameEl.textContent = name;
+      const roleEl = document.getElementById('userRole');   if (roleEl) roleEl.textContent = profile.role || 'Buyer';
+      const pName  = document.getElementById('profileName'); if (pName) pName.textContent = name;
+      const pRole  = document.getElementById('profileRole'); if (pRole) pRole.textContent = profile.role || 'Buyer';
+      const pEmail = document.getElementById('profileEmail'); if (pEmail) pEmail.textContent = profile.email || '—';
+      const pCountry = document.getElementById('profileCountry'); if (pCountry) pCountry.textContent = profile.country || '—';
+      const pCompany = document.getElementById('profileCompany'); if (pCompany) pCompany.textContent = profile.company || '—';
+      const pRF = document.getElementById('profileRoleField'); if (pRF) pRF.textContent = profile.role || '—';
+    }
+  } catch(e) {
+    // Demo mode — show placeholder data
+    ['userAvatar','profileAvatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'A'; });
+    ['userName','profileName'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'Apple Trade User'; });
+  }
+
+  // Handle hash navigation
+  const hash = window.location.hash.replace('#','');
+  if (hash && PANELS.includes(hash)) showPanel(hash);
+
+  // Animate counters
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target, parseInt(e.target.dataset.counter, 10));
+          co.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    co.observe(el);
+  });
+});
+</script>
+</body>
+</html>

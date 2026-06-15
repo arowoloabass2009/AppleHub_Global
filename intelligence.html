@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Market Intelligence — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+      <li><a href="varieties.html" class="nav-link">Varieties</a></li>
+      <li><a href="directory.html" class="nav-link">Directory</a></li>
+      <li><a href="trade.html" class="nav-link">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link active">Intelligence</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="ThemeManager.toggle()" aria-label="Toggle theme">🌙</button>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div style="background:linear-gradient(135deg,var(--charcoal),var(--green-dark));padding:calc(var(--navbar-h)+60px) 0 60px;">
+  <div class="container text-center">
+    <span class="badge mb-12" style="background:rgba(212,175,55,.2);color:var(--gold);">📊 Market Intelligence</span>
+    <h1 class="display-2" style="color:#fff;">Global Apple Market Intelligence</h1>
+    <p style="color:rgba(255,255,255,.7);font-size:1.05rem;max-width:580px;margin:14px auto 0;">Real-time price feeds · AI forecasts · Export statistics · Supply-demand analytics from 50+ global markets.</p>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+      <span class="badge" style="background:rgba(45,139,78,.2);color:#6ee7b7;font-size:.8rem;">● Live Data</span>
+      <span class="badge" style="background:rgba(212,175,55,.2);color:var(--gold);font-size:.8rem;">🤖 AI Powered</span>
+      <span class="badge" style="background:rgba(196,30,58,.2);color:#fca5a5;font-size:.8rem;">50+ Markets</span>
+    </div>
+  </div>
+</div>
+
+<!-- Live Ticker -->
+<div class="ticker-bar">
+  <div class="container ticker-inner">
+    <span class="ticker-label">🔴 LIVE</span>
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">🍎 Fuji (China) <span class="t-label">$0.88/kg</span> <span class="t-down">▼0.5%</span></span>
+      <span class="ticker-item">🍎 Fuji (USA) <span class="t-label">$1.24/kg</span> <span class="t-up">▲1.8%</span></span>
+      <span class="ticker-item">🍏 Granny Smith (AU) <span class="t-label">$1.35/kg</span> <span class="t-up">▲0.8%</span></span>
+      <span class="ticker-item">🍎 Pink Lady (AU) <span class="t-label">$2.10/kg</span> <span class="t-up">▲2.1%</span></span>
+      <span class="ticker-item">🍏 Jonagold (Poland) <span class="t-label">$0.62/kg</span> <span class="t-down">▼0.3%</span></span>
+      <span class="ticker-item">🍎 Honeycrisp (USA) <span class="t-label">$3.20/kg</span> <span class="t-up">▲1.8%</span></span>
+      <span class="ticker-item">🍎 Cosmic Crisp (USA) <span class="t-label">$3.80/kg</span> <span class="t-up">▲3.4%</span></span>
+      <span class="ticker-item">🍎 Jazz (NZ) <span class="t-label">$1.95/kg</span> <span class="t-down">▼0.7%</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- KPI Strip -->
+<section style="background:var(--surface);padding:32px 0;border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="grid-4">
+      <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">$0.88<span style="font-size:1rem;">/kg</span></div><div class="kpi-label">Global Fuji Spot (China FOB)</div></div><div class="kpi-icon red">🍎</div></div><div class="kpi-change down">▼ 0.5% today</div></div>
+      <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val"><span data-counter="82400000">0</span> MT</div><div class="kpi-label">Global Production 2025</div></div><div class="kpi-icon green">🌍</div></div><div class="kpi-change up">↑ 4.2% YoY</div></div>
+      <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">+34%</div><div class="kpi-label">Platform Trade Volume YoY</div></div><div class="kpi-icon gold">📈</div></div><div class="kpi-change up">Record 2026</div></div>
+      <div class="kpi-card"><div class="kpi-top"><div><div class="kpi-val">87%</div><div class="kpi-label">AI Forecast Accuracy (6-mo)</div></div><div class="kpi-icon blue">🤖</div></div><div class="kpi-change up">Industry leading</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Intelligence Panels -->
+<section class="section" style="background:var(--bg);">
+  <div class="container">
+    <div class="grid-2" style="gap:32px;margin-bottom:32px;">
+      <!-- Live Price Table -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="font-size:1rem;font-weight:800;">🌍 Global Price Index</h2>
+          <span class="badge badge-live">● LIVE</span>
+        </div>
+        <div id="priceTableContainer"></div>
+      </div>
+
+      <!-- Top Exporters -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);">
+          <h2 style="font-size:1rem;font-weight:800;">🏆 Top Apple Exporters 2025</h2>
+        </div>
+        <div style="padding:24px;">
+          <div class="chart-bar-wrap" id="exportersChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:32px;margin-bottom:32px;">
+      <!-- AI Forecasts -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <h2 style="font-size:1rem;font-weight:800;">🤖 AI Price Forecasts (6-Month)</h2>
+          <span class="badge badge-gold">87% Accurate</span>
+        </div>
+        <div style="padding:24px;">
+          <div id="forecastsContainer"></div>
+          <div class="alert alert-gold mt-16">
+            🔮 AI analysis powered by 15 years of historical trade data, weather patterns, and demand signals from 100+ countries.
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Trends -->
+      <div class="card">
+        <div style="padding:18px 24px;border-bottom:1px solid var(--border);">
+          <h2 style="font-size:1rem;font-weight:800;">📊 Market Trends & Insights</h2>
+        </div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px;" id="trendsContainer"></div>
+      </div>
+    </div>
+
+    <!-- Regional Demand Map -->
+    <div class="card reveal">
+      <div style="padding:18px 24px;border-bottom:1px solid var(--border);">
+        <h2 style="font-size:1rem;font-weight:800;">🗺 Regional Demand Overview</h2>
+      </div>
+      <div style="padding:24px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;" id="regionsGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- News & Reports -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-title text-center reveal">
+      <span class="badge badge-red mb-12">📰 Industry Intelligence</span>
+      <h2 class="display-3">Latest Apple Industry News & Reports</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="grid-3 reveal" id="newsGrid"></div>
+    <div class="text-center mt-40 reveal">
+      <button class="btn btn-outline btn-lg" onclick="window._toast?.show('Full news centre available for Premium members. Join free to start.','info')">View All News & Reports →</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Home</a>
+        <a href="marketplace.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Marketplace</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+const PRICES = [
+  { flag:'🇨🇳', name:'Fuji — Yantai, China',          variety:'Standard Grade A · FOB Qingdao', price:'$0.88/kg', change:'-0.5%', dir:'down' },
+  { flag:'🇺🇸', name:'Fuji — Washington, USA',         variety:'Premium Export · FOB Seattle',    price:'$1.24/kg', change:'+1.8%', dir:'up' },
+  { flag:'🇳🇿', name:'Jazz — Hawke\'s Bay, NZ',        variety:'Club Variety · FOB Auckland',     price:'$1.95/kg', change:'+0.9%', dir:'up' },
+  { flag:'🇦🇺', name:'Pink Lady — Tasmania, AU',       variety:'Licensed Export · FOB Melbourne', price:'$2.10/kg', change:'+2.1%', dir:'up' },
+  { flag:'🇵🇱', name:'Jonagold — Lublin, Poland',      variety:'EU Grade I · Warsaw',             price:'$0.62/kg', change:'+0.4%', dir:'up' },
+  { flag:'🇨🇱', name:'Gala — Maule Valley, Chile',     variety:'Counter-Season · FOB Valparaíso', price:'$1.05/kg', change:'-1.2%', dir:'down' },
+  { flag:'🇮🇷', name:'Red Delicious — Iran',           variety:'Export Standard · FOB Bandar Abbas',price:'$0.72/kg',change:'+0.2%',dir:'up' },
+  { flag:'🇮🇹', name:'Golden Delicious — Trentino, IT',variety:'Class I · FOB Verona',            price:'$0.95/kg', change:'+0.6%', dir:'up' },
+];
+
+const EXPORTERS = [
+  { flag:'🇨🇳', name:'China',       volume:1540000, pct:82 },
+  { flag:'🇺🇸', name:'United States', volume:450000, pct:55 },
+  { flag:'🇵🇱', name:'Poland',      volume:380000, pct:46 },
+  { flag:'🇨🇱', name:'Chile',       volume:340000, pct:42 },
+  { flag:'🇮🇹', name:'Italy',       volume:280000, pct:35 },
+  { flag:'🇫🇷', name:'France',      volume:220000, pct:28 },
+  { flag:'🇳🇿', name:'New Zealand', volume:180000, pct:22 },
+];
+
+const FORECASTS = [
+  { variety:'Fuji (China FOB)', current:'$0.88', forecast:'$0.94–0.98', trend:'up', reason:'Strong Middle East demand, reduced 2026 harvest outlook in Shandong' },
+  { variety:'Honeycrisp (USA)', current:'$3.20', forecast:'$3.40–3.60', trend:'up', reason:'Premium demand growing in Asia. Limited supply expansion due to labour costs' },
+  { variety:'Jonagold (Poland)', current:'$0.62', forecast:'$0.55–0.60', trend:'down', reason:'Bumper 2026 harvest expected. EU domestic consumption flat' },
+  { variety:'Pink Lady (AU)', current:'$2.10', forecast:'$2.20–2.35', trend:'up', reason:'Growing brand recognition in Asia. Licensed supply constrained by agreement caps' },
+];
+
+const TRENDS = [
+  { icon:'📈', title:'Organic Premium Widening', desc:'Organic apple premiums grew to 65% above conventional in 2026. Supply remains 40% below demand.', type:'up' },
+  { icon:'🌏', title:'Asia-Pacific Demand Surge', desc:'SE Asian fresh apple imports up 28% YoY. China, Vietnam, Philippines driving growth.', type:'up' },
+  { icon:'🤖', title:'AI Grading Adoption', desc:'45% of major packers now using AI quality grading. Reduces waste by up to 18%.', type:'neutral' },
+  { icon:'❄️', title:'Cold Chain Innovation', desc:'New CA storage technology extending shelf life by 30%. Game-changer for long-haul trade.', type:'up' },
+];
+
+const REGIONS = [
+  { flag:'🌏', name:'Asia-Pacific', demand:'High', growth:'+28%', color:'green', varieties:'Fuji, Gala, Envy' },
+  { flag:'🌍', name:'Middle East', demand:'Very High', growth:'+22%', color:'gold', varieties:'Fuji, Red Del., Pink Lady' },
+  { flag:'🌍', name:'Europe', demand:'Stable', growth:'+4%', color:'blue', varieties:'Golden Del., Braeburn, Gala' },
+  { flag:'🌎', name:'North America', demand:'High', growth:'+8%', color:'red', varieties:'Honeycrisp, Cosmic Crisp, Fuji' },
+  { flag:'🌎', name:'South America', demand:'Growing', growth:'+15%', color:'green', varieties:'Gala, Fuji, Pink Lady' },
+  { flag:'🌍', name:'Sub-Saharan Africa', demand:'Emerging', growth:'+35%', color:'gold', varieties:'Fuji, Golden Del.' },
+];
+
+const NEWS = [
+  { icon:'📰', tag:'Market Report', title:'Global Apple Production Set to Hit 82.4 MT in 2025', excerpt:'FAO confirms record global apple harvest driven by China, USA and Poland expansions. Premium varieties see fastest growth...', date:'Jun 10, 2026' },
+  { icon:'🤖', tag:'AI Intelligence', title:'AppleHub AI Predicts 12% Fuji Price Rise in Q3 2026', excerpt:'Our proprietary AI model, trained on 15 years of trade data, is forecasting significant Fuji price increases driven by...', date:'Jun 8, 2026' },
+  { icon:'🚢', tag:'Logistics', title:'New Direct Shipping Route Opens China–Gulf Corridor', excerpt:'A new cold-chain shipping service cuts transit time from Qingdao to Dubai from 18 to 12 days, transforming export economics...', date:'Jun 5, 2026' },
+];
+
+function renderPriceTable() {
+  const c = document.getElementById('priceTableContainer');
+  if (!c) return;
+  c.innerHTML = PRICES.map(p => `
+    <div class="price-ticker-row" style="padding:14px 24px;">
+      <span class="pticker-flag">${p.flag}</span>
+      <div class="pticker-info"><div class="pticker-name">${p.name}</div><div class="pticker-variety">${p.variety}</div></div>
+      <div><div class="pticker-price">${p.price}</div><div class="pticker-change ${p.dir}">${p.dir==='up'?'▲':'▼'} ${p.change}</div></div>
+    </div>`).join('');
+}
+
+function renderExporters() {
+  const c = document.getElementById('exportersChart');
+  if (!c) return;
+  c.innerHTML = EXPORTERS.map(e => `
+    <div class="chart-row">
+      <span class="chart-label">${e.flag} ${e.name}</span>
+      <div class="chart-track"><div class="chart-fill ${e.pct>70?'red':e.pct>45?'gold':'green'}" style="width:${e.pct}%;"></div></div>
+      <span class="chart-val">${(e.volume/1000).toFixed(0)}K MT</span>
+    </div>`).join('');
+}
+
+function renderForecasts() {
+  const c = document.getElementById('forecastsContainer');
+  if (!c) return;
+  c.innerHTML = FORECASTS.map(f => `
+    <div style="padding:14px;background:var(--bg-alt);border-radius:var(--radius);margin-bottom:12px;border-left:3px solid ${f.trend==='up'?'var(--success)':'var(--danger)'};">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:.88rem;">${f.variety}</strong>
+        <div style="display:flex;gap:10px;font-size:.82rem;">
+          <span style="color:var(--text-muted);">Now: <strong>${f.current}</strong></span>
+          <span style="color:${f.trend==='up'?'var(--success)':'var(--danger)'};font-weight:700;">${f.trend==='up'?'↑':'↓'} ${f.forecast}</span>
+        </div>
+      </div>
+      <p style="font-size:.8rem;color:var(--text-muted);line-height:1.5;margin:0;">${f.reason}</p>
+    </div>`).join('');
+}
+
+function renderTrends() {
+  const c = document.getElementById('trendsContainer');
+  if (!c) return;
+  c.innerHTML = TRENDS.map(t => `
+    <div style="display:flex;align-items:flex-start;gap:14px;padding:14px;background:var(--bg-alt);border-radius:var(--radius);">
+      <span style="font-size:1.5rem;flex-shrink:0;">${t.icon}</span>
+      <div><strong style="font-size:.9rem;">${t.title}</strong><p style="font-size:.82rem;color:var(--text-muted);margin-top:4px;line-height:1.5;">${t.desc}</p></div>
+    </div>`).join('');
+}
+
+function renderRegions() {
+  const c = document.getElementById('regionsGrid');
+  if (!c) return;
+  c.innerHTML = REGIONS.map(r => `
+    <div style="padding:16px;background:var(--bg-alt);border-radius:var(--radius);border:1px solid var(--border);">
+      <div style="font-size:1.8rem;margin-bottom:8px;">${r.flag}</div>
+      <div style="font-weight:800;font-size:.9rem;margin-bottom:4px;">${r.name}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span class="badge badge-${r.color}" style="font-size:.68rem;">${r.demand}</span>
+        <span style="font-size:.8rem;font-weight:700;color:var(--success);">${r.growth}</span>
+      </div>
+      <div style="font-size:.75rem;color:var(--text-muted);">Top: ${r.varieties}</div>
+    </div>`).join('');
+}
+
+function renderNews() {
+  const c = document.getElementById('newsGrid');
+  if (!c) return;
+  c.innerHTML = NEWS.map(n => `
+    <div class="card" style="cursor:pointer;" onclick="window._toast?.show('Full article available for Premium members.','info')">
+      <div class="card-body">
+        <div style="font-size:2rem;margin-bottom:12px;">${n.icon}</div>
+        <div class="badge badge-red mb-8">${n.tag}</div>
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:8px;line-height:1.4;font-family:var(--font-display);">${n.title}</h3>
+        <p style="font-size:.85rem;color:var(--text-soft);line-height:1.65;margin-bottom:14px;">${n.excerpt}</p>
+        <div style="font-size:.78rem;color:var(--text-muted);">📅 ${n.date}</div>
+      </div>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderPriceTable();
+  renderExporters();
+  renderForecasts();
+  renderTrends();
+  renderRegions();
+  renderNews();
+  // Ticker
+  const t = document.getElementById('tickerTrack');
+  if (t) t.innerHTML += t.innerHTML;
+});
+</script>
+</body>
+</html>

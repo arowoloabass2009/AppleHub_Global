@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Global Apple Marketplace — AppleHub Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link rel="stylesheet" href="css/marketplace.css"/>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">🍎</div>
+      <span class="navbar-name">AppleHub <span>Global</span><small>World's Apple Marketplace</small></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="marketplace.html" class="nav-link active">Marketplace</a></li>
+      <li><a href="varieties.html"   class="nav-link">Varieties</a></li>
+      <li><a href="directory.html"   class="nav-link">Directory</a></li>
+      <li><a href="trade.html"       class="nav-link">Trade Centre</a></li>
+      <li><a href="intelligence.html" class="nav-link">Intelligence</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="ThemeManager.toggle()" aria-label="Toggle theme">🌙</button>
+      <button class="nav-icon-btn" id="filterToggleBtn" onclick="toggleFilters()" aria-label="Toggle filters" style="display:none;">⚙</button>
+      <a href="login.html"  class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+    <button class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ════════ SEARCH HERO ════════════════════════════════════ -->
+<div class="search-hero" role="search" aria-label="Search the marketplace">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:28px;">
+      <h1 style="color:#fff;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;margin-bottom:8px;" class="animate-fadeInUp">Global Apple Marketplace</h1>
+      <p style="color:rgba(255,255,255,.65);font-size:1rem;" class="animate-fadeInUp delay-1">2.4M+ listings · 47,000+ verified suppliers · 100+ countries</p>
+    </div>
+    <div class="search-box-mega animate-fadeInUp delay-2">
+      <div class="search-field">
+        <div class="sf-label">Apple Variety</div>
+        <input type="text" class="sf-input" id="searchVariety" placeholder="e.g. Fuji, Gala, Honeycrisp…" aria-label="Search by apple variety"/>
+      </div>
+      <div class="search-field">
+        <div class="sf-label">Origin Country</div>
+        <input type="text" class="sf-input" id="searchCountry" placeholder="e.g. China, USA, New Zealand…" aria-label="Search by country of origin"/>
+      </div>
+      <div class="search-field">
+        <div class="sf-label">Quantity (MT)</div>
+        <input type="number" class="sf-input" id="searchQty" placeholder="Min quantity in metric tons" aria-label="Minimum quantity in metric tons"/>
+      </div>
+      <button class="search-submit" onclick="performSearch()" aria-label="Search marketplace">
+        🔍 Search
+      </button>
+    </div>
+    <div class="search-tags" role="list" aria-label="Popular searches">
+      <span class="search-tag" role="listitem" onclick="quickSearch('Fuji')">🍎 Fuji</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Organic')">🌿 Organic</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Gala')">🍎 Gala</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Honeycrisp')">🍎 Honeycrisp</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Export')">🚢 Export Ready</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Pink Lady')">🍎 Pink Lady</span>
+      <span class="search-tag" role="listitem" onclick="quickSearch('Bulk')">📦 Bulk 100MT+</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CATEGORY RIBBON ═══════════════════════════════ -->
+<div class="cat-ribbon" role="navigation" aria-label="Browse by category">
+  <div class="container">
+    <div class="cat-ribbon-inner" role="list">
+      <div class="cat-pill active" role="listitem" onclick="setCat('all',this)"><span class="cp-icon" aria-hidden="true">🌐</span>All Listings<span class="cp-count">(2.4M)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('fresh',this)"><span class="cp-icon" aria-hidden="true">🍎</span>Fresh Apples<span class="cp-count">(1.2M)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('organic',this)"><span class="cp-icon" aria-hidden="true">🌿</span>Organic Certified<span class="cp-count">(340K)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('premium',this)"><span class="cp-icon" aria-hidden="true">⭐</span>Premium Grade<span class="cp-count">(220K)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('bulk',this)"><span class="cp-icon" aria-hidden="true">📦</span>Bulk 100MT+<span class="cp-count">(180K)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('juice',this)"><span class="cp-icon" aria-hidden="true">🧃</span>Juice Grade<span class="cp-count">(210K)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('processing',this)"><span class="cp-icon" aria-hidden="true">🏭</span>Processing<span class="cp-count">(140K)</span></div>
+      <div class="cat-pill" role="listitem" onclick="setCat('rfq',this)"><span class="cp-icon" aria-hidden="true">📋</span>Open RFQs<span class="cp-count">(8.4K)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ MAIN MARKETPLACE LAYOUT ═══════════════════════ -->
+<div class="container" style="padding-top:24px;padding-bottom:48px;">
+  <div class="marketplace-root">
+
+    <!-- ══ Filters Sidebar ════════════════════════════════ -->
+    <aside class="filters-sidebar" id="filtersSidebar" role="complementary" aria-label="Search filters">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <h2 style="font-size:1rem;font-weight:800;">Filters</h2>
+        <button class="btn btn-ghost btn-xs" onclick="clearFilters()" style="color:var(--apple-red);">Clear All</button>
+      </div>
+
+      <!-- Variety -->
+      <div class="filter-group">
+        <div class="filter-heading">Apple Variety <button onclick="clearFilterGroup(this)">Clear</button></div>
+        <input type="text" class="filter-search mb-8" placeholder="Search variety…" oninput="filterVarietyList(this)" aria-label="Filter by variety"/>
+        <div id="varietyFilterList">
+          <label class="filter-check"><input type="checkbox" name="variety" value="Fuji"/><span>Fuji</span><span class="filter-count">48,200</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Gala"/><span>Gala</span><span class="filter-count">38,400</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Granny Smith"/><span>Granny Smith</span><span class="filter-count">29,100</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Honeycrisp"/><span>Honeycrisp</span><span class="filter-count">12,800</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Pink Lady"/><span>Pink Lady</span><span class="filter-count">18,600</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Red Delicious"/><span>Red Delicious</span><span class="filter-count">41,200</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Golden Delicious"/><span>Golden Delicious</span><span class="filter-count">33,700</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Cosmic Crisp"/><span>Cosmic Crisp</span><span class="filter-count">4,100</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Envy"/><span>Envy</span><span class="filter-count">6,400</span></label>
+          <label class="filter-check"><input type="checkbox" name="variety" value="Jazz"/><span>Jazz</span><span class="filter-count">7,200</span></label>
+        </div>
+      </div>
+
+      <!-- Origin Country -->
+      <div class="filter-group">
+        <div class="filter-heading">Origin Country</div>
+        <label class="filter-check"><input type="checkbox" value="China"/>🇨🇳 China<span class="filter-count">380K</span></label>
+        <label class="filter-check"><input type="checkbox" value="USA"/>🇺🇸 United States<span class="filter-count">210K</span></label>
+        <label class="filter-check"><input type="checkbox" value="New Zealand"/>🇳🇿 New Zealand<span class="filter-count">98K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Chile"/>🇨🇱 Chile<span class="filter-count">120K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Poland"/>🇵🇱 Poland<span class="filter-count">145K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Italy"/>🇮🇹 Italy<span class="filter-count">92K</span></label>
+        <label class="filter-check"><input type="checkbox" value="France"/>🇫🇷 France<span class="filter-count">74K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Iran"/>🇮🇷 Iran<span class="filter-count">88K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Australia"/>🇦🇺 Australia<span class="filter-count">56K</span></label>
+        <label class="filter-check"><input type="checkbox" value="Turkey"/>🇹🇷 Turkey<span class="filter-count">67K</span></label>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <div class="filter-heading">Price (per kg)</div>
+        <div class="filter-range">
+          <span style="font-size:.8rem;color:var(--text-muted);">$0</span>
+          <input type="range" min="0" max="5" step="0.1" value="5" id="priceRange" oninput="updatePriceLabel(this)" aria-label="Maximum price per kg"/>
+          <div class="filter-range-val" id="priceLabel">$5.00</div>
+        </div>
+      </div>
+
+      <!-- Trade Type -->
+      <div class="filter-group">
+        <div class="filter-heading">Trade Type</div>
+        <label class="filter-check"><input type="checkbox" value="B2B"/>B2B — Business</label>
+        <label class="filter-check"><input type="checkbox" value="B2C"/>B2C — Retail</label>
+        <label class="filter-check"><input type="checkbox" value="B2G"/>B2G — Government</label>
+        <label class="filter-check"><input type="checkbox" value="C2C"/>C2C — Peer to Peer</label>
+      </div>
+
+      <!-- Certifications -->
+      <div class="filter-group">
+        <div class="filter-heading">Certifications</div>
+        <div class="filter-tag-cloud" role="group" aria-label="Filter by certification">
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">Organic</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">GlobalGAP</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">Fair Trade</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">ISO 22000</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">USDA</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">EU Organic</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">BRC</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">Kosher</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">Halal</span>
+          <span class="filter-tag-item" role="checkbox" aria-checked="false">Rainforest</span>
+        </div>
+      </div>
+
+      <!-- Shipping -->
+      <div class="filter-group">
+        <div class="filter-heading">Shipping Options</div>
+        <label class="filter-check"><input type="checkbox"/>Cold Chain Available</label>
+        <label class="filter-check"><input type="checkbox"/>Sea Freight</label>
+        <label class="filter-check"><input type="checkbox"/>Air Freight</label>
+        <label class="filter-check"><input type="checkbox"/>FOB Pricing</label>
+        <label class="filter-check"><input type="checkbox"/>CIF Available</label>
+      </div>
+
+      <!-- Supplier Type -->
+      <div class="filter-group">
+        <div class="filter-heading">Supplier Type</div>
+        <label class="filter-check"><input type="checkbox"/>Verified Supplier ✓</label>
+        <label class="filter-check"><input type="checkbox"/>Direct Grower</label>
+        <label class="filter-check"><input type="checkbox"/>Exporter</label>
+        <label class="filter-check"><input type="checkbox"/>Cooperative</label>
+        <label class="filter-check"><input type="checkbox"/>Trading Company</label>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="applyFilters()">Apply Filters</button>
+    </aside>
+
+    <!-- ══ Listings Area ══════════════════════════════════ -->
+    <main class="listings-area" role="main">
+
+      <!-- RFQ Banner -->
+      <div class="rfq-banner" role="banner">
+        <div>
+          <div class="rfq-banner-title">📋 Can't find what you need?</div>
+          <div class="rfq-banner-desc">Post a free RFQ and let verified suppliers come to you with competitive quotes within 24 hours.</div>
+        </div>
+        <a href="rfq.html" class="btn btn-gold btn-lg" style="flex-shrink:0;">Post RFQ Free →</a>
+      </div>
+
+      <!-- Topbar -->
+      <div class="listings-topbar">
+        <div class="listings-count"><strong id="listingsCountNum">2,400,000+</strong> listings found</div>
+        <div class="listings-controls">
+          <button class="nav-icon-btn" onclick="toggleFilters()" id="filterMobileBtn" aria-label="Toggle filters" style="display:none;">⚙ Filters</button>
+          <select class="sort-select" id="sortSelect" onchange="sortListings(this.value)" aria-label="Sort listings">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">Newest First</option>
+            <option value="volume">Highest Volume</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button class="view-btn active" onclick="setView('grid',this)" aria-label="Grid view" aria-pressed="true">⊞</button>
+            <button class="view-btn" onclick="setView('list',this)" aria-label="List view" aria-pressed="false">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listings Grid -->
+      <div class="listings-grid" id="listingsContainer" role="list">
+        <!-- Products injected by JS -->
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" role="navigation" aria-label="Listings pagination">
+        <button class="page-btn" aria-label="Previous page">←</button>
+        <button class="page-btn active" aria-current="page">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <span style="padding:0 8px;color:var(--text-muted);">…</span>
+        <button class="page-btn">120,000</button>
+        <button class="page-btn" aria-label="Next page">→</button>
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<!-- ════════ FOOTER ════════════════════════════════════════ -->
+<footer class="footer" style="margin-top:0;">
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-bottom-text">© 2026 AppleHub Global Ltd. All rights reserved.</div>
+      <div style="display:flex;gap:16px;">
+        <a href="index.html" style="color:rgba(255,255,255,.4);font-size:.8rem;">Home</a>
+        <a href="#" style="color:rgba(255,255,255,.4);font-size:.8rem;">Privacy</a>
+        <a href="#" style="color:rgba(255,255,255,.4);font-size:.8rem;">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+// ── Mock Listings Data ──────────────────────────────────────
+const LISTINGS = [
+  { id:'1', emoji:'🍎', title:'Premium Fuji Apple — Export Grade A', variety:'Fuji', origin:'🇨🇳 Yantai, China', price:0.88, currency:'USD', unit:'kg', minOrder:'20 MT', organic:false, certs:['GlobalGAP','ISO 22000'], supplier:'Yantai Golden Orchards', rating:4.9, reviews:847, verified:true, tradeType:'B2B', badge:'Best Seller', badgeClass:'badge-red' },
+  { id:'2', emoji:'🍏', title:'Organic Granny Smith — EU Certified', variety:'Granny Smith', origin:'🇦🇺 Victoria, Australia', price:1.65, currency:'USD', unit:'kg', minOrder:'5 MT', organic:true, certs:['EU Organic','GlobalGAP'], supplier:'Murray River Organics', rating:4.8, reviews:312, verified:true, tradeType:'B2B', badge:'Organic', badgeClass:'badge-green' },
+  { id:'3', emoji:'🍎', title:'Washington Honeycrisp — Premium Select', variety:'Honeycrisp', origin:'🇺🇸 Washington, USA', price:3.20, currency:'USD', unit:'kg', minOrder:'500 kg', organic:false, certs:['USDA','GlobalGAP'], supplier:'Pacific Crest Apple Co.', rating:5.0, reviews:1204, verified:true, tradeType:'B2B', badge:'Premium', badgeClass:'badge-gold' },
+  { id:'4', emoji:'🍎', title:'NZ Jazz Apple — Licensed Export', variety:'Jazz', origin:'🇳🇿 Hawke\'s Bay, NZ', price:1.95, currency:'USD', unit:'kg', minOrder:'2 MT', organic:false, certs:['GlobalGAP','Jazz Licensed'], supplier:'Hawke\'s Bay Exports', rating:4.9, reviews:588, verified:true, tradeType:'B2B', badge:'Club Variety', badgeClass:'badge-blue' },
+  { id:'5', emoji:'🍎', title:'Pink Lady® — Certified Origin Australia', variety:'Pink Lady', origin:'🇦🇺 Tasmania, Australia', price:2.10, currency:'USD', unit:'kg', minOrder:'3 MT', organic:false, certs:['Pink Lady Licensed','GlobalGAP'], supplier:'Tasmanian Orchards Co.', rating:4.7, reviews:445, verified:true, tradeType:'B2B', badge:'Licensed', badgeClass:'badge-red' },
+  { id:'6', emoji:'🍏', title:'Polish Jonagold — EU Market', variety:'Jonagold', origin:'🇵🇱 Lublin, Poland', price:0.62, currency:'USD', unit:'kg', minOrder:'25 MT', organic:false, certs:['GlobalGAP','EurepGAP'], supplier:'PolFresh Export Sp.z.o.o', rating:4.6, reviews:723, verified:true, tradeType:'B2B', badge:'Value', badgeClass:'badge-gray' },
+  { id:'7', emoji:'🍎', title:'Cosmic Crisp® — New Harvest 2026', variety:'Cosmic Crisp', origin:'🇺🇸 Washington, USA', price:3.80, currency:'USD', unit:'kg', minOrder:'1 MT', organic:false, certs:['USDA','Cosmic Crisp Licensed'], supplier:'Stemilt Growers LLC', rating:4.9, reviews:267, verified:true, tradeType:'B2C', badge:'New 2026', badgeClass:'badge-red' },
+  { id:'8', emoji:'🍎', title:'Chilean Gala — Counter Season Supply', variety:'Gala', origin:'🇨🇱 Maule Valley, Chile', price:1.05, currency:'USD', unit:'kg', minOrder:'10 MT', organic:false, certs:['GlobalGAP','Rainforest Alliance'], supplier:'Maule Valley Fresh SA', rating:4.7, reviews:891, verified:true, tradeType:'B2B', badge:'Counter Season', badgeClass:'badge-green' },
+];
+
+let currentView = 'grid';
+
+function renderListings(data) {
+  const container = document.getElementById('listingsContainer');
+  if (!container) return;
+  container.innerHTML = data.map(l => `
+    <div class="product-card" role="listitem" onclick="openListing('${l.id}')" tabindex="0" aria-label="${l.title}">
+      <div class="product-card-media" style="background:linear-gradient(135deg,rgba(196,30,58,.08),rgba(45,139,78,.06));">
+        <span class="pc-emoji" aria-hidden="true" style="font-size:5rem;">${l.emoji}</span>
+        <div class="product-card-badge">
+          <span class="badge ${l.badgeClass}">${l.badge}</span>
+        </div>
+        <div class="product-card-action">
+          <button class="product-card-save" onclick="saveItem(event,'${l.id}')" aria-label="Save listing">♡</button>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <div class="pc-origin">${l.origin} · ${l.tradeType}</div>
+        <div class="pc-name">${l.title}</div>
+        <div class="pc-variety">${l.variety} · Min: ${l.minOrder}</div>
+        <div style="display:flex;align-items:baseline;gap:6px;">
+          <div class="pc-price">$${l.price.toFixed(2)}<span class="pc-price-unit">/kg FOB</span></div>
+        </div>
+        <div class="pc-tags">
+          ${l.certs.slice(0,2).map(c => `<span class="tag tag-green">✓ ${c}</span>`).join('')}
+          ${l.organic ? '<span class="tag tag-green">🌿 Organic</span>' : ''}
+        </div>
+      </div>
+      <div class="product-card-footer">
+        <div class="pc-rating">
+          <span class="pc-stars" aria-hidden="true">★★★★★</span>
+          <span aria-label="${l.rating} out of 5">${l.rating}</span>
+          <span class="pc-count">(${l.reviews.toLocaleString()})</span>
+        </div>
+        <button class="btn btn-primary btn-xs" onclick="addInquiry(event,'${l.id}','${l.title}',${l.price})" aria-label="Add to inquiry">+ Inquire</button>
+      </div>
+    </div>`).join('');
+}
+
+function openListing(id) {
+  window._toast?.show('Loading listing details… Sign in to view full details and contact supplier.', 'info');
+}
+
+function saveItem(e, id) {
+  e.stopPropagation();
+  const btn = e.currentTarget;
+  btn.classList.toggle('saved');
+  const saved = btn.classList.contains('saved');
+  btn.textContent = saved ? '♥' : '♡';
+  window._toast?.show(saved ? 'Added to saved listings' : 'Removed from saved listings', 'success');
+}
+
+function addInquiry(e, id, title, price) {
+  e.stopPropagation();
+  InquiryCart.addItem({ title, variety: 'N/A', price, currency: 'USD', unit: 'kg', quantity: 1, supplierId: id });
+  window._toast?.show(`"${title}" added to your inquiry list`, 'success');
+}
+
+function performSearch() {
+  const variety = document.getElementById('searchVariety')?.value;
+  const country = document.getElementById('searchCountry')?.value;
+  window._toast?.show(`Searching for ${variety || 'all apples'} from ${country || 'all countries'}…`, 'info');
+  renderListings(LISTINGS);
+}
+
+function quickSearch(term) {
+  document.getElementById('searchVariety').value = term;
+  performSearch();
+}
+
+function setCat(cat, el) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  window._toast?.show(`Showing ${el.textContent.trim()} listings`, 'info');
+}
+
+function setView(mode, btn) {
+  currentView = mode;
+  document.querySelectorAll('.view-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+  const container = document.getElementById('listingsContainer');
+  if (container) {
+    container.className = mode === 'list' ? 'listings-list' : 'listings-grid';
+  }
+}
+
+function sortListings(val) {
+  let sorted = [...LISTINGS];
+  if (val === 'price_asc')  sorted.sort((a,b) => a.price - b.price);
+  if (val === 'price_desc') sorted.sort((a,b) => b.price - a.price);
+  if (val === 'rating')     sorted.sort((a,b) => b.rating - a.rating);
+  renderListings(sorted);
+}
+
+function toggleFilters() {
+  document.getElementById('filtersSidebar')?.classList.toggle('open');
+}
+
+function clearFilters() {
+  document.querySelectorAll('.filters-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('.filter-tag-item').forEach(t => t.classList.remove('active'));
+  window._toast?.show('Filters cleared', 'info');
+  renderListings(LISTINGS);
+}
+
+function clearFilterGroup(btn) {
+  btn.closest('.filter-group').querySelectorAll('input').forEach(cb => cb.checked = false);
+}
+
+function applyFilters() {
+  window._toast?.show('Filters applied. Showing matching listings…', 'success');
+  if (window.innerWidth < 768) document.getElementById('filtersSidebar')?.classList.remove('open');
+}
+
+function updatePriceLabel(el) {
+  document.getElementById('priceLabel').textContent = `$${parseFloat(el.value).toFixed(2)}`;
+}
+
+function filterVarietyList(input) {
+  const term = input.value.toLowerCase();
+  document.querySelectorAll('#varietyFilterList .filter-check').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(term) ? '' : 'none';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderListings(LISTINGS);
+  if (window.innerWidth < 768) {
+    document.getElementById('filterMobileBtn').style.display = 'flex';
+    document.getElementById('filterToggleBtn').style.display = 'flex';
+  }
+});
+</script>
+</body>
+</html>
